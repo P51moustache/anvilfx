@@ -1,0 +1,54 @@
+# Imports the project and runs the headless tests on the oldest Godot the README promises (4.3)
+# and the latest stable, so a break on either reaches CI before users.
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays: catches a new Godot stable release breaking the addon
+
+jobs:
+  test:
+    name: Godot ${{ matrix.godot }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        godot: ["4.3-stable", "latest"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve Godot version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${{ matrix.godot }}"
+          if [ "$tag" = latest ]; then
+            tag="$(gh api repos/godotengine/godot/releases/latest --jq .tag_name)"
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Godot
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-${{ steps.version.outputs.tag }}-linux-x86_64
+
+      - name: Download Godot
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          tag="${{ steps.version.outputs.tag }}"
+          name="Godot_v${tag}_linux.x86_64"
+          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${tag}/${name}.zip"
+          mkdir -p ~/godot
+          unzip -q godot.zip -d ~/godot
+          mv ~/godot/"$name" ~/godot/godot
+          chmod +x ~/godot/godot
+
+      - name: Run tests
+        run: GODOT=~/godot/godot bash tests/run_all.sh
