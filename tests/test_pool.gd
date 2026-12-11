@@ -21,6 +21,16 @@ func _frames(count: int) -> void:
 		await process_frame
 
 
+## Light-layer sprites the effect is drawing now.
+func _shown_light_sprites(effect: Node) -> int:
+	var light := preload("res://addons/anvilfx/add.gdshader")
+	var count := 0
+	for sprite in effect.find_children("*", "Sprite2D", true, false):
+		if sprite.is_visible_in_tree() and (sprite.material as ShaderMaterial).shader == light:
+			count += 1
+	return count
+
+
 func _run() -> void:
 	var stage := Node2D.new()
 	root.add_child(stage)
@@ -47,6 +57,8 @@ func _run() -> void:
 	_check(second.is_layer_enabled("light") and second.is_piece_enabled("scuff"), "layer and piece overrides reset")
 	_check(second.finished.get_connections().size() == 1, "last user's finished hook dropped")
 	_check(second.global_position == Vector2(5, 5), "reused node placed")
+	await _frames(2)
+	_check(_shown_light_sprites(second) == 2, "reused node draws both light layers its last user muted (%d)" % _shown_light_sprites(second))
 
 	# release() ends a looping pooled effect; a double release is harmless
 	var looping := AnvilFX.spawn("shell-impact", Vector2.ZERO, {"pool": true, "loop": true})

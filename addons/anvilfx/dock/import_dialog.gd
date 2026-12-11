@@ -101,8 +101,8 @@ func use_file(path: String) -> void:
 func _form() -> GridContainer:
 	var form := GridContainer.new()
 	form.columns = 2
-	form.add_theme_constant_override("h_separation", 10)
-	form.add_theme_constant_override("v_separation", 6)
+	form.add_theme_constant_override("h_separation", Look.FORM_H_GAP)
+	form.add_theme_constant_override("v_separation", Look.FORM_V_GAP)
 	var file_line := HBoxContainer.new()
 	_path.editable = false
 	_path.placeholder_text = "No image chosen"

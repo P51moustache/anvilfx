@@ -1,0 +1,89 @@
+{
+ "category": "Melee",
+ "durationMs": 316.7,
+ "id": "thrust",
+ "integration": [
+  "Drawn facing right in the air at blade height: the hilt sits at (0.1, 0.5) of the cell and the tip at (0.72, 0.5). Put the hilt end on the hero's hand and rotate the sprite to the thrust direction (flip for left); scale it so the tip lands on the blade's point at full extension.",
+  "Timing: start it on the thrust's active frame; the spear and the puncture star are whole on frame 1 (17 ms). 317 ms (19 frames at 60 fps).",
+  "Blend: holdout-multiply first, then light-additive; or the *-rgba sheets with normal blending. About 300 px on screen per 512 px cell.",
+  "Pairs well with the Dash (a lunge) and with the Hit Spark on what the point pierces."
+ ],
+ "loops": false,
+ "onScreenPx": 300.0,
+ "sample": {
+  "durationMs": 316.666666666667,
+  "fps": 60.0,
+  "height": 256.0,
+  "tracks": [
+   {
+    "crop": [],
+    "flipY": false,
+    "fromMs": 0.0,
+    "h": 256.0,
+    "loop": false,
+    "loopOffsetMs": 0.0,
+    "opacity": [],
+    "path": [],
+    "sheet": "thrust",
+    "toMs": 316.666666666667,
+    "w": 256.0,
+    "x": 128.0,
+    "y": 128.0
+   }
+  ],
+  "width": 256.0
+ },
+ "sheets": [
+  {
+   "blend": "layered",
+   "drawScale": 0.5859,
+   "durationMs": 316.7,
+   "fps": 60.0,
+   "frames": 19.0,
+   "grid": {
+    "cellHeight": 128,
+    "cellWidth": 128,
+    "columns": 5.0,
+    "order": "row-major: frame 0 top-left, left to right, then top to bottom",
+    "rows": 4.0
+   },
+   "layers": [
+    {
+     "blend": "multiply",
+     "file": "thrust/holdout-multiply.webp",
+     "name": "holdout"
+    },
+    {
+     "blend": "additive",
+     "file": "thrust/light-additive.webp",
+     "name": "light"
+    }
+   ],
+   "loop": false,
+   "name": "thrust",
+   "onScreenPx": 300.0,
+   "pivot": {
+    "px": [
+     64.0,
+     64.0
+    ],
+    "source": "cell centre (no pivot stated)",
+    "x": 0.5,
+    "y": 0.5
+   },
+   "strip": 1.0,
+   "view": {
+    "alreadyApplied": true,
+    "rotationDeg": 0.0,
+    "squash": 1.0
+   }
+  }
+ ],
+ "summary": "Physics first. Cause: a straight stab: the blade is driven point first along its own line, fast, with the hero's weight behind it; unlike a swipe its edge sweeps no area, only the point travels, so everything happens on one line. The magic imitates a spear of superheated air the point drags along that line. Surface: air along the line; at the tip, whatever the point pierces. Energy: all of it forward along the blade line, concentrated in the point; at the tip it is released as a small sharp puncture flash and a spray thrown forward in a narrow cone. Mark: a narrow spear-shaped streak, thin and dry-brushed at the hilt end, widening a little, ending in a sharp white-hot point at the tip, black ink under the paint. Pieces: chunky gouache spray strokes and embers thrown forward off the tip in a narrow cone, drooping under gravity as they slow; a few crimson pieces torn off the cooling body. Timing: the spear strikes in one frame (half on frame 0, whole on frame 1, the puncture star on frame 1), holds its white point for three frames, collapses toward the tip tail first over 100 ms, and crumbles over 150 ms: 317 ms. Arrival: strikes in one frame, the star punching out at the tip. Exit: the spear crumbles into flecks that are thrown on forward along the motion, the tail first and the point last; the spray has already flown, drooped and cooled out. Facing right in the air at blade height (no ground squash), the hilt at the left.",
+ "title": "Thrust",
+ "trial": {
+  "pack": "sword-combat",
+  "price": "$2.99",
+  "store": "https://thepixelgoblin.itch.io/sword-combat-vfx"
+ }
+}

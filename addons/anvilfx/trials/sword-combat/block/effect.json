@@ -1,0 +1,88 @@
+{
+ "category": "Melee",
+ "durationMs": 333.3,
+ "id": "block",
+ "integration": [
+  "Put the contact (0.47, 0.5 of the cell) where the blow meets the guard, upright, with the attacker to the right; flip horizontally for an attacker on the left. Freeze both fighters for the 33 ms hit-stop if the game has one.",
+  "Draw it over the hero (it is the guard's face lighting up). Blend: holdout-multiply first, then light-additive; or the *-rgba sheets. About 220 px on screen per 512 px cell.",
+  "Pairs well with the Guard Break: play the break instead when the guard's stamina runs out."
+ ],
+ "loops": false,
+ "onScreenPx": 220.0,
+ "sample": {
+  "durationMs": 333.333333333333,
+  "fps": 60.0,
+  "height": 256.0,
+  "tracks": [
+   {
+    "crop": [],
+    "flipY": false,
+    "fromMs": 0.0,
+    "h": 256.0,
+    "loop": false,
+    "loopOffsetMs": 0.0,
+    "opacity": [],
+    "path": [],
+    "sheet": "block",
+    "toMs": 333.333333333333,
+    "w": 256.0,
+    "x": 128.0,
+    "y": 128.0
+   }
+  ],
+  "width": 256.0
+ },
+ "sheets": [
+  {
+   "blend": "layered",
+   "drawScale": 0.4297,
+   "durationMs": 333.3,
+   "fps": 60.0,
+   "frames": 20.0,
+   "grid": {
+    "cellHeight": 128,
+    "cellWidth": 128,
+    "columns": 5.0,
+    "order": "row-major: frame 0 top-left, left to right, then top to bottom",
+    "rows": 4.0
+   },
+   "layers": [
+    {
+     "blend": "multiply",
+     "file": "block/holdout-multiply.webp",
+     "name": "holdout"
+    },
+    {
+     "blend": "additive",
+     "file": "block/light-additive.webp",
+     "name": "light"
+    }
+   ],
+   "loop": false,
+   "name": "block",
+   "onScreenPx": 220.0,
+   "pivot": {
+    "px": [
+     64.0,
+     64.0
+    ],
+    "source": "cell centre (no pivot stated)",
+    "x": 0.5,
+    "y": 0.5
+   },
+   "strip": 1.0,
+   "view": {
+    "alreadyApplied": true,
+    "rotationDeg": 0.0,
+    "squash": 1.0
+   }
+  }
+ ],
+ "summary": "Physics: an enemy's metal weapon strikes the hero's raised guard (a blade held across, a buckler) and the guard holds. Cause: a hard edge or head meeting hard metal, fast and heavy. Surface: the guard's metal face. Energy: it reflects instead of entering the body: the guard rings and shudders, the blow's heat flashes across the struck face, and a scatter of hot metal is shaved off at the edge. Mark: none left behind. Pieces: short sparks sprayed off the guard's edge (up off its top, down off its bottom, ahead toward the attacker), all thrown at once, fast and straight, then arcing down under gravity and dying; a shudder ring wobbling out from the contact in the guard's plane. Magic: the flash imitates the guard's face lighting up: a flat, upright plate of heat shaped like the guard, ink behind it, white-hot at the contact and cooling from its thin tips inward. Timing: a two-frame hit-stop on the clash (the plate shudders through it), the ring and sparks over 170 ms, the plate cooling over 150 ms, and from 100 ms the plate shatters into glints that wink out (0.33 s at 60 fps). Upright at body height, drawn with the attacker to the right.",
+ "title": "Block",
+ "trial": {
+  "pack": "sword-combat",
+  "price": "$2.99",
+  "store": "https://thepixelgoblin.itch.io/sword-combat-vfx"
+ }
+}

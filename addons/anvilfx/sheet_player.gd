@@ -16,12 +16,15 @@ extends Node2D
 ##     hit.play()
 
 signal finished
+## Emitted when playback reaches a frame the sheet names in its `events` (see frame_events.gd).
+signal event(name: String)
 
 const SHADERS = {
 	"additive": preload("add.gdshader"),
 	"multiply": preload("mul.gdshader"),
 	"normal": preload("mix.gdshader"),
 }
+const FrameEvents = preload("frame_events.gd")
 const CROP_FEATHER = 0.06   # share of the cell over which a cropped strip's cut edge fades
 
 @export var free_when_finished: bool = false
@@ -72,6 +75,8 @@ var unscaled_time: bool = false:
 		_clock.unscaled = value
 
 var _clock = preload("frame_clock.gd").new()
+## The sheet's named frames and which have fired this pass. The sample player drives a track's from its own clock.
+var events = FrameEvents.new()
 var playing: bool = false
 var time_ms: float = 0.0
 var _cell := Vector2.ONE
@@ -86,6 +91,11 @@ var _layer_opacity: Dictionary = {}
 var _frame: int = -1
 var _opacity: float = 1.0
 var _crop: float = 1.0
+var _palette := PackedVector3Array()   # the game's palette as shader uniforms (game_palette.gd)
+var _recolour := 0.0
+var _clip_x_enabled := false   # set_clip_x(): a hard cut in cell shares, left and right
+var _clip_left := 0.0
+var _clip_right := 1.0
 
 
 ## The effect's JSON (effect.json in its folder) as a Dictionary; empty if the folder has none.
@@ -103,6 +113,7 @@ func setup(p_sheet: Dictionary, effect_dir: String, draw_size: Vector2 = Vector2
 	frames = int(sheet["frames"])
 	fps = float(sheet["fps"])
 	looping = bool(sheet["loop"])
+	events = FrameEvents.new(sheet)
 	var duration := float(sheet.get("durationMs", frames * 1000.0 / maxf(fps, 1.0)))
 	var sustain: Array = sheet.get("sustainMs", [duration * 0.2, duration * 0.65])
 	_sustain_from_ms = float(sustain[0]) if sustain.size() >= 2 else duration * 0.2
@@ -135,6 +146,7 @@ func setup(p_sheet: Dictionary, effect_dir: String, draw_size: Vector2 = Vector2
 		_layer_names.append(String(layer.get("name", "")))
 		_layer_blends.append(String(layer.get("blend", "normal")))
 	_frame = -1
+	_apply_palette()
 	show_frame(_start_frame())
 
 
@@ -179,6 +191,7 @@ func _end_frame() -> int:
 func play() -> void:
 	time_ms = 0.0
 	playing = true
+	events.hold(_pass_index(0.0) - 1)
 	var first := frame_at(0.0)
 	visible = piece_enabled and first >= 0
 	if first >= 0:
@@ -212,6 +225,7 @@ func seek_frame(index: int) -> void:
 	playing = false
 	visible = piece_enabled
 	time_ms = local_idx * 1000.0 / maxf(fps * maxf(0.05, piece_speed), 1.0) - (loop_offset_ms if looping else 0.0) + maxf(0.0, delay_ms)
+	events.hold(_pass_index(time_ms))
 	show_frame(actual_idx)
 
 
@@ -260,18 +274,35 @@ func _effective_ms(ms: float) -> float:
 
 ## The frame showing `ms` after the start: loops wrap; one-shots return -2 while waiting for delay_ms, and -1 once over.
 func frame_at(ms: float) -> int:
-	var shifted := (ms - delay_ms) * maxf(0.05, piece_speed)
-	if shifted < 0.0 and not looping:
+	if ms < delay_ms and not looping:
 		return -2
 	var start := _start_frame()
 	var count := frame_count()
-	var start_ms := start * 1000.0 / maxf(fps, 1.0)
-	var eff := _effective_ms(shifted + start_ms) - start_ms
-	var played := eff + (loop_offset_ms if looping else 0.0)
-	var index := int(floor(played * fps / 1000.0 + 0.000001))
+	var index := _pass_index(ms)
 	if looping:
 		return start + posmod(index, count)
 	return (start + index) if index < count else -1
+
+
+## Frames played `ms` after the start, counted from the first frame of the pass and not wrapped (negative while
+## waiting for delay_ms).
+func _pass_index(ms: float) -> int:
+	var shifted := (ms - delay_ms) * maxf(0.05, piece_speed)
+	var start_ms := _start_frame() * 1000.0 / maxf(fps, 1.0)
+	var played := _effective_ms(shifted + start_ms) - start_ms + (loop_offset_ms if looping else 0.0)
+	return int(floor(played * fps / 1000.0 + 0.000001))
+
+
+## The sheet's events on the frames one pass plays, numbered as current_frame() counts them (after trim_start_ms).
+func event_frames() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var start := _start_frame()
+	var count := frame_count()
+	for entry in FrameEvents.read(sheet):
+		var at: int = entry["frame"] - start
+		if at >= 0 and at < count:
+			out.append({"name": entry["name"], "frame": at})
+	return out
 
 
 func show_frame(index: int) -> void:
@@ -298,6 +329,45 @@ func set_crop(share: float) -> void:
 	_apply_shader()
 
 
+## Show only the part of each cell between `left_share` and `right_share` of its width (0 its left edge, 1 its right;
+## values past 0..1 are fine, equal ones hide it all). The sample player sets it from a track's "clipX" keys, the
+## world pose a wall or edge cuts the effect at, apart from which atlas frame is held.
+func set_clip_x(left_share: float, right_share: float) -> void:
+	if _clip_x_enabled and is_equal_approx(left_share, _clip_left) and is_equal_approx(right_share, _clip_right):
+		return
+	_clip_x_enabled = true
+	_clip_left = left_share
+	_clip_right = right_share
+	_apply_shader()
+
+
+## Show whole cells again.
+func clear_clip_x() -> void:
+	if not _clip_x_enabled:
+		return
+	_clip_x_enabled = false
+	_apply_shader()
+
+
+## Recolour the light layers toward the game's palette: `uniforms` from GamePalette.uniforms(), `strength` 0 as made.
+func set_palette(uniforms: PackedVector3Array, strength: float) -> void:
+	if uniforms == _palette and is_equal_approx(strength, _recolour):
+		return
+	_palette = uniforms
+	_recolour = strength
+	_apply_palette()
+
+
+func _apply_palette() -> void:
+	for i in _sprites.size():
+		if _layer_blends[i] == "multiply":
+			continue   # its shader has no recolour: a coloured holdout would colour the ground
+		var material := _sprites[i].material as ShaderMaterial
+		material.set_shader_parameter("palette", _palette)
+		material.set_shader_parameter("palette_size", _palette.size())
+		material.set_shader_parameter("recolour", _recolour)
+
+
 func set_flip_y(flip: bool) -> void:
 	for sprite in _sprites:
 		sprite.flip_v = flip
@@ -321,12 +391,18 @@ func _apply_shader() -> void:
 		material.set_shader_parameter("opacity", layer_op)
 		material.set_shader_parameter("cut_u", left_u + (1.0 - _crop) * cell_u if _crop < 1.0 else -1.0)
 		material.set_shader_parameter("feather_u", CROP_FEATHER * cell_u)
+		material.set_shader_parameter("physical_clip_enabled", _clip_x_enabled)
+		material.set_shader_parameter("physical_min_u", left_u + _clip_left * cell_u)
+		material.set_shader_parameter("physical_max_u", left_u + _clip_right * cell_u)
 
 
 func _process(delta: float) -> void:
 	if not playing:
 		return
 	time_ms += _clock.step(delta) * 1000.0 * speed_scale
+	if not events.is_empty():
+		for name in events.advance(_pass_index(time_ms), _start_frame(), frame_count(), looping):
+			event.emit(name)
 	var index := frame_at(time_ms)
 	if index == -2:
 		visible = false

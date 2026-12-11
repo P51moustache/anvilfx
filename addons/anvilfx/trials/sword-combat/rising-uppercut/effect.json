@@ -1,0 +1,89 @@
+{
+ "category": "Melee",
+ "durationMs": 450.0,
+ "id": "rising-uppercut",
+ "integration": [
+  "Drawn in the air facing right: the hero's shoulder is at (0.4, 0.6) of the cell; the swing starts low at the front (0.54, 0.9) and ends above the head (0.34, 0.27). Flip for left; do not squash.",
+  "Timing: start it on the launcher's active frame; whole on frame 1; 450 ms (27 frames at 60 fps); the chips land and soak in by the end.",
+  "Blend: holdout-multiply first, then light-additive; or the *-rgba sheets with normal blending. About 340 px on screen per 512 px cell.",
+  "Pairs well with a Hit Spark on the launched enemy at the top of the arc."
+ ],
+ "loops": false,
+ "onScreenPx": 340.0,
+ "sample": {
+  "durationMs": 450.0,
+  "fps": 60.0,
+  "height": 256.0,
+  "tracks": [
+   {
+    "crop": [],
+    "flipY": false,
+    "fromMs": 0.0,
+    "h": 256.0,
+    "loop": false,
+    "loopOffsetMs": 0.0,
+    "opacity": [],
+    "path": [],
+    "sheet": "rising-uppercut",
+    "toMs": 450.0,
+    "w": 256.0,
+    "x": 128.0,
+    "y": 128.0
+   }
+  ],
+  "width": 256.0
+ },
+ "sheets": [
+  {
+   "blend": "layered",
+   "drawScale": 0.6641,
+   "durationMs": 450.0,
+   "fps": 60.0,
+   "frames": 27.0,
+   "grid": {
+    "cellHeight": 128,
+    "cellWidth": 128,
+    "columns": 6.0,
+    "order": "row-major: frame 0 top-left, left to right, then top to bottom",
+    "rows": 5.0
+   },
+   "layers": [
+    {
+     "blend": "multiply",
+     "file": "rising-uppercut/holdout-multiply.webp",
+     "name": "holdout"
+    },
+    {
+     "blend": "additive",
+     "file": "rising-uppercut/light-additive.webp",
+     "name": "light"
+    }
+   ],
+   "loop": false,
+   "name": "rising-uppercut",
+   "onScreenPx": 340.0,
+   "pivot": {
+    "px": [
+     64.0,
+     64.0
+    ],
+    "source": "cell centre (no pivot stated)",
+    "x": 0.5,
+    "y": 0.5
+   },
+   "strip": 1.0,
+   "view": {
+    "alreadyApplied": true,
+    "rotationDeg": 0.0,
+    "squash": 1.0
+   }
+  }
+ ],
+ "summary": "Physics first. Cause: a launcher: the blade starts low in front of the hero, its point near the ground, and is swung up through the front to above the head, fast, with the legs driving it; it lifts whatever it meets. Surface: it scrapes the ground where it starts, then cuts air. Energy: upward and on along the motion; where it scraped it scoops dirt and rock and throws them up with the blade. Mark: a round rising crescent, thin and dry-brushed low at the front where it began, fattest and hottest at the top where the head ends above the hero, black ink inside the curve toward the hero. Pieces: hot rock chips scooped off the ground at the start of the swing are thrown up and forward with it, rise, slow, and fall back to the ground where they lie as ink flecks and soak in; sparks torn off the whole arc fly up and on along the motion, arc over and drop. Timing: drawn over two frames from low to high (frame 0 the lower half), the head holds white-gold for about 100 ms while the low tail cools to red and pulls up toward it; from 110 ms it scatters, bottom to top; chips are in the air about 400 ms: 450 ms. Arrival: draws on upward in two frames. Exit: the arc crumbles into flecks thrown on upward along its motion, the low tail first and the head last, each winking out; the chips land and soak in; never a fade. Drawn in the air (a vertical plane facing the camera), facing right, the hero's shoulder at (0.4, 0.6) of the cell.",
+ "title": "Rising Uppercut",
+ "trial": {
+  "pack": "sword-combat",
+  "price": "$2.99",
+  "store": "https://thepixelgoblin.itch.io/sword-combat-vfx"
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "category": "Melee",
+ "durationMs": 650.0,
+ "id": "guard-break",
+ "integration": [
+  "Put the contact (0.56, 0.48 of the cell) where the blow meets the guard, upright, with the attacker to the right; flip horizontally for an attacker on the left. The shards fly back toward and past the hero. Freeze both fighters for the 33 ms hit-stop.",
+  "Draw it over the hero. Blend: holdout-multiply first, then light-additive; or the *-rgba sheets. About 260 px on screen per 512 px cell.",
+  "Pairs well with the Block (same plate): play the break instead of the block when the guard gives way."
+ ],
+ "loops": false,
+ "onScreenPx": 260.0,
+ "sample": {
+  "durationMs": 650.0,
+  "fps": 60.0,
+  "height": 256.0,
+  "tracks": [
+   {
+    "crop": [],
+    "flipY": false,
+    "fromMs": 0.0,
+    "h": 256.0,
+    "loop": false,
+    "loopOffsetMs": 0.0,
+    "opacity": [],
+    "path": [],
+    "sheet": "guard-break",
+    "toMs": 650.0,
+    "w": 256.0,
+    "x": 128.0,
+    "y": 128.0
+   }
+  ],
+  "width": 256.0
+ },
+ "sheets": [
+  {
+   "blend": "layered",
+   "drawScale": 0.5078,
+   "durationMs": 650.0,
+   "fps": 60.0,
+   "frames": 39.0,
+   "grid": {
+    "cellHeight": 128,
+    "cellWidth": 128,
+    "columns": 8.0,
+    "order": "row-major: frame 0 top-left, left to right, then top to bottom",
+    "rows": 5.0
+   },
+   "layers": [
+    {
+     "blend": "multiply",
+     "file": "guard-break/holdout-multiply.webp",
+     "name": "holdout"
+    },
+    {
+     "blend": "additive",
+     "file": "guard-break/light-additive.webp",
+     "name": "light"
+    }
+   ],
+   "loop": false,
+   "name": "guard-break",
+   "onScreenPx": 260.0,
+   "pivot": {
+    "px": [
+     64.0,
+     64.0
+    ],
+    "source": "cell centre (no pivot stated)",
+    "x": 0.5,
+    "y": 0.5
+   },
+   "strip": 1.0,
+   "view": {
+    "alreadyApplied": true,
+    "rotationDeg": 0.0,
+    "squash": 1.0
+   }
+  }
+ ],
+ "summary": "Physics: a blow lands on the hero's raised guard harder than the guard can hold. Cause: a heavy weapon (or a charged attack) meeting the guard's face. Surface: the guard, imitated by the block's upright plate of heat. Energy: too much to reflect: it flashes the plate white-hot, then fractures it from the contact outward and throws the pieces away from the attacker. Mark: cracks that race across the plate from the contact like a struck pane (jagged, forking at the edge), white-hot inside black ink. Pieces: the plate splits along its cracks into shards that fly back and out, turning and tumbling end over end (each flips to its inked back and round again) and dropping under gravity; a heavy ink burst is flung back behind them from the contact, landing hot and cooling to black; sparks and a bigger shudder ring. Magic: the plate behaves like a pane of hot glass or ward-light: it cracks, shatters and its pieces sublimate. Timing: a two-frame hit-stop on the clash, the cracks race across in 70 ms, the plate splits at 100 ms and the shards fly 420 ms, then scatter and sublimate over 300 ms (0.65 s at 60 fps). Upright at body height, drawn with the attacker to the right.",
+ "title": "Guard Break",
+ "trial": {
+  "pack": "sword-combat",
+  "price": "$2.99",
+  "store": "https://thepixelgoblin.itch.io/sword-combat-vfx"
+ }
+}

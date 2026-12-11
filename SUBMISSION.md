@@ -11,7 +11,7 @@ This file is excluded from the Asset Library download by `.gitattributes`.
 | Asset Name | AnvilFX |
 | Category | Addons > 2D Tools |
 | Godot version | 4.7 (the version family validated with Godot 4.7.2) |
-| Version | 1.7 (matches `addons/anvilfx/plugin.cfg`) |
+| Version | 1.8 (matches `addons/anvilfx/plugin.cfg`) |
 | Repository host | GitHub |
 | Repository URL | `https://github.com/P51moustache/anvilfx` |
 | Issues URL | `https://github.com/P51moustache/anvilfx/issues` (or leave empty) |
@@ -38,19 +38,20 @@ Features:
 - One line of code from your game: AnvilFX.spawn("shell-impact", hit_point) aims, mirrors, attaches to a marker and frees itself. The Copy code button writes the line for you.
 - Pooling for heavy fire: AnvilFX.spawn(id, pos, {"pool": true}) reuses effect nodes, and AnvilFX.warm(ids, n) fills the pool ahead of a fight, so hundreds of effects a second build and free nothing.
 - Hit-stop and camera shake built in, with effects that keep playing through the freeze.
+- Works with AI coding assistants: addons/anvilfx/AGENTS.md tells Claude, Cursor or Codex your effect ids, the line that plays one and the pitfalls, and list_effects.gd lists the project's effects from the command line, so an agent adds the right effect line the first time.
 - Three starter scenes (top-down, isometric, side view) with a camera, a floor and stand-in units.
 - Install effect packs straight from their zip: drop it on the editor.
 
 Four starter effects are included: Pulse Laser, Shell Impact, Command Ping and Repair Beam. Effects play without the plugin as well: each is a single AnvilFXEffect node or a ready-made scene.
 
-Install: download from the AssetLib tab, keep everything ticked, then enable AnvilFX under Project > Project Settings > Plugins. More effect packs: thepixelgoblin.itch.io
+Install: download from the AssetLib tab, keep everything ticked, then enable AnvilFX under Project > Project Settings > Plugins. More effect packs: https://thepixelgoblin.itch.io/?utm_source=assetlib&utm_medium=plugin&utm_campaign=anvilfx
 
 MIT licensed. Tested in Godot 4.7.2.
 ```
 
 ## What is in the repo
 
-- `addons/anvilfx/`: the plugin as shipped in v1.6, plus a copy of `LICENSE` and `README.md` (the Asset Library
+- `addons/anvilfx/`: the plugin as shipped (version in `plugin.cfg`), plus a copy of `LICENSE` and `README.md` (the Asset Library
   guidelines recommend this).
 - `effects/anvilfx-starter/`: the four starter effects, where the plugin looks for effect packs (`res://effects/<pack>/`).
 - `project.godot`, `main.tscn`, `main.gd`: opening the repo as a project plays all four effects on a dark floor.
@@ -99,4 +100,12 @@ After approval, add the approved Asset Library URL to the README and itch page. 
 ### 1.7 (pooling)
 
 - Tag `v1.7`, commit `cb37e53d96a7ef17136d71ed80392d4dcdf5abd7`.
-- Edit submitted 2026-11-25: https://godotengine.org/asset-library/asset/edit/25123 (status New, waiting for a moderator). Changes: version 1.7, the new commit, and a "New in 1.7: pooling" paragraph in the description. Godot 4.3 compatibility remains unverified; lower the minimum only after testing it.
+- Edit submitted 2026-11-25: https://godotengine.org/asset-library/asset/edit/25123 (accepted 2026-11-26). Changes: version 1.7, the new commit, and a "New in 1.7: pooling" paragraph in the description. Godot 4.3 compatibility remains unverified; lower the minimum only after testing it.
+- Live: asset 5595 (https://godotengine.org/asset-library/asset/5595) shows version 1.7, commit `cb37e53`, modified 2026-11-26 20:32 (checked through the public API).
+
+### Next edit: tagged shop link
+
+- The live description still ends "More effects: thepixelgoblin.itch.io" (untagged). The next edit replaces it with
+  `https://thepixelgoblin.itch.io/?utm_source=assetlib&utm_medium=plugin&utm_campaign=anvilfx`, so visits from the
+  Asset Library page show apart from the dock's (`utm_source=dock`), GitHub's README (`github`) and the README
+  inside the addon (`readme`). Counted weekly.

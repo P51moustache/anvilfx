@@ -6,6 +6,7 @@ extends VBoxContainer
 
 signal filter_chosen(kind: String, value: String)
 signal query_changed(text: String)
+signal browse_requested   # Down in the search field: focus goes to the cards
 
 const Look = preload("look.gd")
 const HEAD_WIDTH = 72   # lines the PACKS and CATEGORIES pills up
@@ -27,6 +28,7 @@ func _ready() -> void:
 	_search.right_icon = Look.icon(self, "Search")
 	_search.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_search.text_changed.connect(func(text: String) -> void: query_changed.emit(text))
+	_search.gui_input.connect(_on_search_input)
 	line.add_child(_search)
 	_count.modulate = Look.MUTED
 	_count.theme_type_variation = Look.SMALL
@@ -43,6 +45,18 @@ func _ready() -> void:
 
 func query() -> String:
 	return _search.text
+
+
+## Put the cursor in the search field with its text selected, so typing replaces the last search.
+func focus_search() -> void:
+	_search.grab_focus()
+	_search.select_all()
+
+
+func _on_search_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and event.keycode == KEY_DOWN:
+		browse_requested.emit()
+		_search.accept_event()
 
 
 ## How many effects the current filter shows.

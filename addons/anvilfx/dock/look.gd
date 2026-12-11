@@ -15,7 +15,11 @@ const TEXT = Color("f1efea")
 const INK = Color("141416")         # text on the off-white primary button and chosen pills
 const MUTED = Color(1, 1, 1, 0.62)  # secondary text (sizes, counts), as a modulate
 const WARN = Color("ffb454")        # notes that something will look wrong
+const EVENT = Color("ff6b4a")       # an effect's event (its impact frame) marked on the preview's timeline
 const SCREEN = Color("08090b")      # the stage's floor for packs made for a dark one
+const GROUND = Color("0b1626")      # the stage's floor when a pack names none (index.json "ground")
+const FORM_H_GAP = 10               # between a dialog form's labels and fields (a bare px, as the dialog draws)
+const FORM_V_GAP = 6                # between a dialog form's rows
 const LIGHT_FLOOR = 0.25            # a pack's floor this bright or brighter was chosen because its effects need it
 const STAGE_OUTLINE = 3             # the dark edge on words over a stage
 const RADIUS = 6
@@ -31,6 +35,8 @@ const STAGE_SMALL = "AnvilStageSmall"
 const FLAT = "AnvilFlat"
 const PRIMARY = "AnvilPrimary"
 const PILL = "AnvilPill"
+const LINK = "AnvilLink"           # a small, muted text link beside the buttons
+const CARD = "AnvilCard"           # an effect card; its "focus" box is the ring the keyboard's card wears
 
 
 ## The editor's display scale (the editor theme's base scale), 1 outside the editor. Needs `control` in the tree.
@@ -93,8 +99,8 @@ static func card_style(control: Control, selected: bool) -> StyleBoxFlat:
 	return box
 
 
-## A small outlined tag ("loop").
-static func tag(control: Control, text: String) -> PanelContainer:
+## A small outlined tag ("loop"), with an icon before the words when one is given.
+static func tag(control: Control, text: String, glyph: Texture2D = null) -> PanelContainer:
 	var panel := PanelContainer.new()
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var box := StyleBoxFlat.new()
@@ -107,7 +113,19 @@ static func tag(control: Control, text: String) -> PanelContainer:
 	panel.add_theme_stylebox_override("panel", box)
 	var label := small(text)
 	label.modulate = TEXT
-	panel.add_child(label)
+	if glyph == null:
+		panel.add_child(label)
+		return panel
+	var row := HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override("separation", int(px(control, 3)))
+	var picture := TextureRect.new()
+	picture.texture = glyph
+	picture.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(picture)
+	row.add_child(label)
+	panel.add_child(row)
 	return panel
 
 

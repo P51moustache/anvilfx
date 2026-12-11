@@ -1,0 +1,90 @@
+{
+ "category": "Melee",
+ "durationMs": 500.0,
+ "id": "cut-mark",
+ "integration": [
+  "Play on the enemy at the point of contact, upright (screen plane), rotated so the line runs along the blade's travel (drawn running lower left to upper right; flip for swings the other way). The line's middle sits at about (0.48, 0.5) of the cell; scale so the line spans most of the target's body.",
+  "Timing: start it on the hit frame; the line is whole on frame 1 (17 ms) and opens at 67 ms. 500 ms (30 frames at 60 fps). One per hit; several overlap fine (each crumbles on its own).",
+  "Blend: holdout-multiply first, then light-additive; or the *-rgba sheets with normal blending. About 220 px on screen per 512 px cell.",
+  "Pairs well with the Hit Spark on the same hit.",
+  "Exit direction: the oldest part of each stroke disintegrates first, then the front travels along its path to the finishing tip. Mirror or rotate the entire effect, so this ordering follows either swing direction."
+ ],
+ "loops": false,
+ "onScreenPx": 220.0,
+ "sample": {
+  "durationMs": 500.0,
+  "fps": 60.0,
+  "height": 256.0,
+  "tracks": [
+   {
+    "crop": [],
+    "flipY": false,
+    "fromMs": 0.0,
+    "h": 256.0,
+    "loop": false,
+    "loopOffsetMs": 0.0,
+    "opacity": [],
+    "path": [],
+    "sheet": "cut-mark",
+    "toMs": 500.0,
+    "w": 256.0,
+    "x": 128.0,
+    "y": 128.0
+   }
+  ],
+  "width": 256.0
+ },
+ "sheets": [
+  {
+   "blend": "layered",
+   "drawScale": 0.4297,
+   "durationMs": 500.0,
+   "fps": 60.0,
+   "frames": 30.0,
+   "grid": {
+    "cellHeight": 128,
+    "cellWidth": 128,
+    "columns": 6.0,
+    "order": "row-major: frame 0 top-left, left to right, then top to bottom",
+    "rows": 5.0
+   },
+   "layers": [
+    {
+     "blend": "multiply",
+     "file": "cut-mark/holdout-multiply.webp",
+     "name": "holdout"
+    },
+    {
+     "blend": "additive",
+     "file": "cut-mark/light-additive.webp",
+     "name": "light"
+    }
+   ],
+   "loop": false,
+   "name": "cut-mark",
+   "onScreenPx": 220.0,
+   "pivot": {
+    "px": [
+     64.0,
+     64.0
+    ],
+    "source": "cell centre (no pivot stated)",
+    "x": 0.5,
+    "y": 0.5
+   },
+   "strip": 1.0,
+   "view": {
+    "alreadyApplied": true,
+    "rotationDeg": 0.0,
+    "squash": 1.0
+   }
+  }
+ ],
+ "summary": "Physics first. Cause: a sword edge drawn fast across the target's body; the edge travels along the cut line (tail at the lower left where it bit, head at the upper right where it left), so the mark is the trace of the edge, not a crater or a ring. Surface: the enemy's body (hide, flesh or leather armour), upright at body height. Energy: almost all of it goes into parting the surface along one line; the material under tension pulls back from the line, so the cut gapes perpendicular to it, deepest in the middle where the blade bit hardest; what is released is dragged along the swing and flicked off the line toward the head. Mark: a razor-thin line that becomes a lens-shaped wound: two inked lips around a hot gap, tapering at both ends, slightly bowed. Pieces: hot gouache gouts and ink drops pulled out of the gap along the swing and off its top side, drooping under gravity; a few metal sparks off the head where the edge left. Timing: the line strikes in one frame (frame 0 half drawn, frame 1 whole), holds white-hot for 50 ms (a glint running along it), splits open over 83 ms with the spray, cools for 150 ms while the lips close to a scar, and crumbles away over 200 ms: 500 ms. Arrival: the line is drawn on in one frame, like the edge passing. Exit: the dark scar crumbles from its thin ends toward its middle, glowing at the bite and shedding ash flakes and embers; never a fade. Upright on the target, drawn with the swing running lower left to upper right; the game rotates and flips it.",
+ "title": "Cut Mark",
+ "trial": {
+  "pack": "sword-combat",
+  "price": "$2.99",
+  "store": "https://thepixelgoblin.itch.io/sword-combat-vfx"
+ }
+}

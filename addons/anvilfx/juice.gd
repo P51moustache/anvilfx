@@ -4,9 +4,11 @@ extends Node
 ## and while paused, so it always ends what it starts. The maths is pure and static, so it is tested headless.
 ##
 ## Hit-stop lowers Engine.time_scale and puts it back after `seconds` of real time; a second hit while one is on
-## extends it rather than ending it early. Shake moves the current Camera2D's offset (never its position) by up to
-## `strength` px, fading out with the square of the time left, then puts the offset back.
+## extends it rather than ending it early. Shake moves the current Camera2D's offset, or a Camera3D's h_offset and
+## v_offset (never their position), by up to `strength` (px in 2D, m in 3D), fading out with the square of the time
+## left, then puts the offset back.
 
+const RootNode = preload("root_node.gd")
 const NODE_NAME = "AnvilFXJuice"
 const SHAKE_HZ = 30.0          # wobbles per second: fast enough to read as an impact, not a sway
 const DEFAULT_STOP_SCALE = 0.05   # near-freeze; 0 also works but stops every scaled timer too
@@ -17,7 +19,7 @@ var _shake_strength: float = 0.0
 var _shake_total: float = 0.0
 var _shake_left: float = 0.0
 var _shake_time: float = 0.0
-var _camera: Camera2D
+var _camera: Node   # a Camera2D or Camera3D
 var _camera_offset := Vector2.ZERO
 var _last_usec: int = 0
 
@@ -29,12 +31,7 @@ func _init() -> void:
 
 ## The juice node under `tree`'s root, made (and added at the end of the frame) the first time.
 static func of(tree: SceneTree) -> Node:
-	var found := tree.root.get_node_or_null(NODE_NAME)
-	if found:
-		return found
-	var juice = load("res://addons/anvilfx/juice.gd").new()
-	tree.root.add_child.call_deferred(juice)
-	return juice
+	return RootNode.of(tree, NODE_NAME, "res://addons/anvilfx/juice.gd")
 
 
 ## Slow the game to `time_scale` for `seconds` of real time (extending a hit-stop already on).
@@ -52,9 +49,9 @@ func is_stopping() -> bool:
 	return _stop_until_usec > 0
 
 
-## Shake `camera` (default: the viewport's current Camera2D) by up to `strength` px for `seconds`. A stronger shake
-## takes over a weaker one; a weaker one during a stronger one is ignored.
-func shake(strength: float, seconds: float, camera: Camera2D = null) -> void:
+## Shake `camera` (default: the viewport's current Camera2D) by up to `strength` for `seconds`: px for a Camera2D,
+## m for a Camera3D. A stronger shake takes over a weaker one; a weaker one during a stronger one is ignored.
+func shake(strength: float, seconds: float, camera: Node = null) -> void:
 	if strength <= 0.0 or seconds <= 0.0:
 		return
 	if camera == null and is_inside_tree():
@@ -68,7 +65,7 @@ func shake(strength: float, seconds: float, camera: Camera2D = null) -> void:
 	if camera != _camera:
 		_settle_camera()
 		_camera = camera
-		_camera_offset = camera.offset
+		_camera_offset = offset_of(camera)
 	_shake_strength = strength
 	_shake_total = seconds
 	_shake_left = seconds
@@ -87,7 +84,7 @@ func _process(_delta: float) -> void:
 		if _shake_left <= 0.0 or not is_instance_valid(_camera):
 			_settle_camera()
 		else:
-			_camera.offset = _camera_offset + shake_offset(_shake_strength, _shake_left, _shake_total, _shake_time)
+			set_offset(_camera, _camera_offset + shake_offset(_shake_strength, _shake_left, _shake_total, _shake_time))
 
 
 func _exit_tree() -> void:
@@ -99,9 +96,24 @@ func _exit_tree() -> void:
 
 func _settle_camera() -> void:
 	if is_instance_valid(_camera):
-		_camera.offset = _camera_offset
+		set_offset(_camera, _camera_offset)
 	_camera = null
 	_shake_left = 0.0
+
+
+## The offset a shake moves: a Camera2D's offset, a Camera3D's (h_offset, v_offset).
+static func offset_of(camera: Node) -> Vector2:
+	if camera is Camera3D:
+		return Vector2(camera.h_offset, camera.v_offset)
+	return camera.offset
+
+
+static func set_offset(camera: Node, value: Vector2) -> void:
+	if camera is Camera3D:
+		camera.h_offset = value.x
+		camera.v_offset = value.y
+	else:
+		camera.offset = value
 
 
 ## When a hit-stop of `seconds` asked for at `now_usec` ends: the later of that and one already running.

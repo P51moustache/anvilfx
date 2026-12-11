@@ -1,0 +1,61 @@
+{
+ "effects": [
+  "light-combo-fire",
+  "light-combo-frost",
+  "three-hit-flurry",
+  "x-cross-double-slash",
+  "overhead-chop",
+  "low-sweep",
+  "rising-uppercut",
+  "backstep-slash",
+  "heavy-cleave-and-spin-attack",
+  "whirlwind",
+  "thrust",
+  "charged-wind-up",
+  "sword-beam",
+  "projectile-impact",
+  "hit-spark-and-critical-hit-fire",
+  "hit-spark-and-critical-hit-frost",
+  "cut-mark",
+  "execution-blow",
+  "block",
+  "guard-break",
+  "parry-flash"
+ ],
+ "grid": "#1d3b4f",
+ "ground": "#1e1b24",
+ "packs": [
+  {
+   "effects": [
+    "light-combo-fire",
+    "light-combo-frost",
+    "three-hit-flurry",
+    "x-cross-double-slash",
+    "overhead-chop",
+    "low-sweep",
+    "rising-uppercut",
+    "backstep-slash",
+    "heavy-cleave-and-spin-attack",
+    "whirlwind",
+    "thrust",
+    "charged-wind-up",
+    "sword-beam",
+    "projectile-impact",
+    "hit-spark-and-critical-hit-fire",
+    "hit-spark-and-critical-hit-frost",
+    "cut-mark",
+    "execution-blow",
+    "block",
+    "guard-break",
+    "parry-flash"
+   ],
+   "title": "Fantasy Melee Combat"
+  }
+ ],
+ "title": "Fantasy Melee Combat",
+ "trial": {
+  "pack": "sword-combat",
+  "price": "$2.99",
+  "store": "https://thepixelgoblin.itch.io/sword-combat-vfx"
+ }
+}

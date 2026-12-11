@@ -3,16 +3,23 @@ extends RefCounted
 ## Adds an effect's scene to the edited scene as a child of a node, as one undoable action, the way dragging a scene
 ## from the FileSystem dock does: the child is an instance of the scene (so pack updates reach it), owned by the
 ## edited scene so it saves, named after the effect and placed on the parent's origin (its attach point), or where it
-## was dropped in the 2D view. The effect's own scene is only loaded, never opened in the editor.
+## was dropped in the 2D or 3D view. The effect's own scene is only loaded, never opened in the editor.
+##
+## Under a 3D parent (a Node3D) the effect is added as an AnvilFXEffect3D billboard playing the same effect.json; a
+## pack has no 3D scenes, so that node holds the effect and its settings itself (pack updates to the sheets still
+## reach it).
 
-## Instance `scene_path` under `parent` (in the scene whose root is `root`) through `undo`, at `canvas_point` (a point
-## on the scene's canvas) when one is given, playing at `speed` (its speed_scale) with any piece/layer `custom` settings.
-## Returns the new node, or null when the scene can't be loaded.
+const Spawn3D = preload("../spawn_3d.gd")
+
+
+## Instance `scene_path` under `parent` (in the scene whose root is `root`) through `undo`, at `point` when one is
+## given (a Vector2 on the scene's canvas, or a Vector3 in the 3D world), playing at `speed` (its speed_scale) with any
+## piece/layer `custom` settings. Returns the new node, or null when the scene can't be loaded.
 static func add(scene_path: String, parent: Node, root: Node, undo: EditorUndoRedoManager,
-		canvas_point: Variant = null, speed: float = 1.0, custom: Dictionary = {}) -> Node:
+		point: Variant = null, speed: float = 1.0, custom: Dictionary = {}) -> Node:
 	if root == null:
 		return null
-	var node := instance(scene_path, parent, canvas_point, speed, custom)
+	var node := instance(scene_path, parent, point, speed, custom)
 	if node == null:
 		return null
 	undo.create_action("Add effect %s" % node.name, UndoRedo.MERGE_DISABLE, root)
@@ -28,16 +35,24 @@ static func add(scene_path: String, parent: Node, root: Node, undo: EditorUndoRe
 
 
 ## The new effect node for `add`, not yet in the tree: named free among `parent`'s children, placed and configured
-## with `speed` and any piece/layer `custom` settings.
-static func instance(scene_path: String, parent: Node, canvas_point: Variant = null, speed: float = 1.0,
+## with `speed` and any piece/layer `custom` settings. A 3D parent gets an AnvilFXEffect3D.
+static func instance(scene_path: String, parent: Node, point: Variant = null, speed: float = 1.0,
 		custom: Dictionary = {}) -> Node:
 	var scene := load(scene_path) as PackedScene
 	if scene == null or parent == null:
 		return null
 	var node := scene.instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	if parent is Node3D:
+		var made := Spawn3D.node_3d(node)
+		node.free()
+		if made == null:
+			return null
+		node = made
+		if point is Vector3:
+			node.position = (parent as Node3D).global_transform.affine_inverse() * (point as Vector3)
+	elif point is Vector2 and node is Node2D:
+		node.position = local_point(parent, point)
 	node.name = unique_name(parent, node.name)
-	if canvas_point is Vector2 and node is Node2D:
-		node.position = local_point(parent, canvas_point)
 	if not is_equal_approx(speed, 1.0) and "speed_scale" in node:
 		node.speed_scale = speed
 	apply_custom(node, custom)

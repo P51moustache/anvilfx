@@ -28,14 +28,14 @@ static func note(authored: float, speed: float, seconds: float, hz: float = DEFA
 	if authored <= 0.0:
 		return ["", false]
 	var fps := shown_fps(authored, speed)
-	var made := "Painted for %s fps" % _num(authored)
+	var made := "Painted for %s fps" % number(authored)
 	if is_equal_approx(speed, 1.0):
 		return ["%s. Plays as made." % made, false]
-	var timing := "%s fps, %.2f s" % [_num(fps), seconds / speed]
+	var timing := "%s fps, %.2f s" % [number(fps), seconds / speed]
 	if fps < CHOPPY_FPS:
 		return ["%s; %s: each frame holds %d ms, so the motion steps." % [made, timing, roundi(1000.0 / fps)], true]
 	if fps > hz + 0.5:
-		return ["%s; %s: faster than a %s Hz screen, so some frames are skipped." % [made, timing, _num(hz)], true]
+		return ["%s; %s: faster than a %s Hz screen, so some frames are skipped." % [made, timing, number(hz)], true]
 	if speed < 1.0:
 		return ["%s; %s, each frame held longer." % [made, timing], false]
 	return ["%s; %s." % [made, timing], false]
@@ -43,8 +43,9 @@ static func note(authored: float, speed: float, seconds: float, hz: float = DEFA
 
 ## "1.5×" for a speed.
 static func label(speed: float) -> String:
-	return "%s×" % _num(snappedf(speed, 0.01))
+	return "%s×" % number(snappedf(speed, 0.01))
 
 
-static func _num(value: float) -> String:
+## `value` as short words: "4", "0.5", "1.25" (two places at most, no trailing zeros).
+static func number(value: float) -> String:
 	return str(int(value)) if is_equal_approx(value, roundf(value)) else ("%.2f" % value).rstrip("0").rstrip(".")

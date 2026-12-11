@@ -1,0 +1,202 @@
+{
+ "category": "Melee",
+ "durationMs": 1400.0,
+ "id": "heavy-cleave-and-spin-attack",
+ "integration": [
+  "Drawn facing right around the hero's pivot at the cell centre, already on the 3/4 ground (squash 0.57): rotate to the attack direction and don't squash again.",
+  "Axe bite (cleave-impact) is a standalone ground impact for any edge that lands: centre it on the landing point, rotated so the split runs along the blade. It pairs well with the heavy cleave, centred on its head (about 0.74, 0.65 of the cleave's cell) about 33 ms in.",
+  "Spin attack: one 355-degree turn in 333 ms; for a sustained spin, restart it each turn (it ends empty, so restarts don't pop).",
+  "Blend: holdout-multiply first, then light-additive and sparks-additive; or the *-rgba sheets with normal blending. Sizes: cleave about 360 px, impact about 340 px, spin about 380 px on screen per 512 px cell."
+ ],
+ "loops": false,
+ "onScreenPx": 380.0,
+ "sample": {
+  "durationMs": 1400.0,
+  "fps": 60.0,
+  "height": 460.0,
+  "tracks": [
+   {
+    "crop": [],
+    "flipY": false,
+    "fromMs": 0.0,
+    "h": 360.0,
+    "loop": false,
+    "loopOffsetMs": 0.0,
+    "opacity": [],
+    "path": [],
+    "sheet": "heavy-cleave",
+    "toMs": 400.0,
+    "w": 360.0,
+    "x": 360.0,
+    "y": 230.0
+   },
+   {
+    "crop": [],
+    "flipY": false,
+    "fromMs": 700.0,
+    "h": 380.0,
+    "loop": false,
+    "loopOffsetMs": 0.0,
+    "opacity": [],
+    "path": [],
+    "sheet": "spin-attack",
+    "toMs": 1033.0,
+    "w": 380.0,
+    "x": 360.0,
+    "y": 230.0
+   }
+  ],
+  "width": 720.0
+ },
+ "sheets": [
+  {
+   "blend": "layered",
+   "drawScale": 0.7031,
+   "durationMs": 400.0,
+   "fps": 60.0,
+   "frames": 24.0,
+   "grid": {
+    "cellHeight": 128,
+    "cellWidth": 128,
+    "columns": 6.0,
+    "order": "row-major: frame 0 top-left, left to right, then top to bottom",
+    "rows": 4.0
+   },
+   "layers": [
+    {
+     "blend": "multiply",
+     "file": "heavy-cleave/holdout-multiply.webp",
+     "name": "holdout"
+    },
+    {
+     "blend": "additive",
+     "file": "heavy-cleave/light-additive.webp",
+     "name": "light"
+    },
+    {
+     "blend": "additive",
+     "file": "heavy-cleave/sparks-additive.webp",
+     "name": "sparks"
+    }
+   ],
+   "loop": false,
+   "name": "heavy-cleave",
+   "onScreenPx": 360.0,
+   "pivot": {
+    "px": [
+     64.0,
+     64.0
+    ],
+    "source": "cell centre (no pivot stated)",
+    "x": 0.5,
+    "y": 0.5
+   },
+   "strip": 1.0,
+   "view": {
+    "alreadyApplied": true,
+    "rotationDeg": 0.0,
+    "squash": 1.0
+   }
+  },
+  {
+   "blend": "layered",
+   "drawScale": 0.6641,
+   "durationMs": 300.0,
+   "fps": 60.0,
+   "frames": 18.0,
+   "grid": {
+    "cellHeight": 128,
+    "cellWidth": 128,
+    "columns": 6.0,
+    "order": "row-major: frame 0 top-left, left to right, then top to bottom",
+    "rows": 3.0
+   },
+   "layers": [
+    {
+     "blend": "multiply",
+     "file": "cleave-impact/holdout-multiply.webp",
+     "name": "holdout"
+    },
+    {
+     "blend": "additive",
+     "file": "cleave-impact/light-additive.webp",
+     "name": "light"
+    }
+   ],
+   "loop": false,
+   "name": "cleave-impact",
+   "onScreenPx": 340.0,
+   "pivot": {
+    "px": [
+     64.0,
+     64.0
+    ],
+    "source": "cell centre (no pivot stated)",
+    "x": 0.5,
+    "y": 0.5
+   },
+   "strip": 1.0,
+   "view": {
+    "alreadyApplied": true,
+    "rotationDeg": 0.0,
+    "squash": 0.57
+   }
+  },
+  {
+   "blend": "layered",
+   "drawScale": 0.7422,
+   "durationMs": 333.3,
+   "fps": 60.0,
+   "frames": 20.0,
+   "grid": {
+    "cellHeight": 128,
+    "cellWidth": 128,
+    "columns": 5.0,
+    "order": "row-major: frame 0 top-left, left to right, then top to bottom",
+    "rows": 4.0
+   },
+   "layers": [
+    {
+     "blend": "multiply",
+     "file": "spin-attack/holdout-multiply.webp",
+     "name": "holdout"
+    },
+    {
+     "blend": "additive",
+     "file": "spin-attack/light-additive.webp",
+     "name": "light"
+    },
+    {
+     "blend": "additive",
+     "file": "spin-attack/sparks-additive.webp",
+     "name": "sparks"
+    }
+   ],
+   "loop": false,
+   "name": "spin-attack",
+   "onScreenPx": 380.0,
+   "pivot": {
+    "px": [
+     64.0,
+     64.0
+    ],
+    "source": "cell centre (no pivot stated)",
+    "x": 0.5,
+    "y": 0.5
+   },
+   "strip": 1.0,
+   "view": {
+    "alreadyApplied": true,
+    "rotationDeg": 0.0,
+    "squash": 1.0
+   }
+  }
+ ],
+ "summary": "Two heavier swings in the painted ink look of the light combo, on the 3/4 ground, facing right around the hero. The heavy cleave is a slow, thick 180-degree swing from over the shoulder down to the front, drawn over two frames instead of one, that holds its white-gold head longer (400 ms); where the blade lands, a separate ground-impact sprite splits the floor with glowing cracks from the new crack brushes that cool to black ink and linger. The spin attack draws a near-full circle around the hero over three frames, a wider ring of fire that cools tail first and sheds arcs and embers all around (333 ms).",
+ "title": "Heavy Cleave and Spin Attack",
+ "trial": {
+  "pack": "sword-combat",
+  "price": "$2.99",
+  "store": "https://thepixelgoblin.itch.io/sword-combat-vfx"
+ }
+}

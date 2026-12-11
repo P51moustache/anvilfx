@@ -1,0 +1,87 @@
+{
+ "category": "Melee",
+ "durationMs": 200.0,
+ "id": "parry-flash",
+ "integration": [
+  "Play at the contact point between the blades, upright, rotated so the ring opens toward the attacker (drawn with the attacker to the right). Freeze both fighters for the 33 ms hit-stop if the game has one.",
+  "Blend: holdout-multiply first, then light-additive and sparks-additive; or the *-rgba sheets. About 200 px on screen per 512 px cell."
+ ],
+ "loops": false,
+ "onScreenPx": 200.0,
+ "sample": {
+  "durationMs": 200.0,
+  "fps": 60.0,
+  "height": 256.0,
+  "tracks": [
+   {
+    "crop": [],
+    "flipY": false,
+    "fromMs": 0.0,
+    "h": 256.0,
+    "loop": false,
+    "loopOffsetMs": 0.0,
+    "opacity": [],
+    "path": [],
+    "sheet": "parry-flash",
+    "toMs": 200.0,
+    "w": 256.0,
+    "x": 128.0,
+    "y": 128.0
+   }
+  ],
+  "width": 256.0
+ },
+ "sheets": [
+  {
+   "blend": "layered",
+   "drawScale": 0.3906,
+   "durationMs": 200.0,
+   "fps": 60.0,
+   "frames": 12.0,
+   "grid": {
+    "cellHeight": 128,
+    "cellWidth": 128,
+    "columns": 4.0,
+    "order": "row-major: frame 0 top-left, left to right, then top to bottom",
+    "rows": 3.0
+   },
+   "layers": [
+    {
+     "blend": "multiply",
+     "file": "parry-flash/holdout-multiply.webp",
+     "name": "holdout"
+    },
+    {
+     "blend": "additive",
+     "file": "parry-flash/light-additive.webp",
+     "name": "light"
+    }
+   ],
+   "loop": false,
+   "name": "parry-flash",
+   "onScreenPx": 200.0,
+   "pivot": {
+    "px": [
+     64.0,
+     64.0
+    ],
+    "source": "cell centre (no pivot stated)",
+    "x": 0.5,
+    "y": 0.5
+   },
+   "strip": 1.0,
+   "view": {
+    "alreadyApplied": true,
+    "rotationDeg": 0.0,
+    "squash": 1.0
+   }
+  }
+ ],
+ "summary": "Physics: two hard edges (blade on blade or shield) meet at one point and the strike's energy reflects instead of entering a body: a pinpoint white-hot glint at the contact over a frame or two, a fan of fine metal sparks thrown off along the clashing edges away from the defender (fast and straight, then arcing down under gravity and dying), a crisp ring of force (the stylized 'ting'), no debris and no mark. Hotter and brighter than a normal hit, opened by a two-frame hit-stop. 200 ms, upright at body height, drawn with the attacker to the right.",
+ "title": "Parry Flash",
+ "trial": {
+  "pack": "sword-combat",
+  "price": "$2.99",
+  "store": "https://thepixelgoblin.itch.io/sword-combat-vfx"
+ }
+}

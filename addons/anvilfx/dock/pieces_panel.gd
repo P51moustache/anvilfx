@@ -38,6 +38,7 @@ var _light_val := Label.new()
 var _sustain := HSlider.new()
 var _sustain_val := Label.new()
 var _split_pieces := CheckBox.new()
+var _three_d := false   # placing as an AnvilFXEffect3D, which stays one node: no splitting offered
 
 
 func _ready() -> void:
@@ -103,9 +104,23 @@ func customizations(sheet: String) -> Dictionary:
 	return out
 
 
-## Whether adding `sheet` makes a child node per piece: only the whole effect of a many-sheet effect can.
+## Whether adding `sheet` makes a child node per piece: only the whole effect of a many-sheet effect can, in 2D.
 func splits(sheet: String) -> bool:
-	return _split_pieces.button_pressed and sheet == "" and _entry.get("sheets", []).size() > 1
+	return _split_pieces.button_pressed and not _three_d and sheet == "" and _entry.get("sheets", []).size() > 1
+
+
+## The selected node is 3D: the effect goes in as one AnvilFXEffect3D, so the split checkbox hides (keeping its tick
+## for when a 2D node is selected again).
+func set_three_d(on: bool) -> void:
+	if _three_d == on:
+		return
+	_three_d = on
+	_show_split()
+
+
+## Whether the split checkbox is offered: a many-sheet effect placed in 2D.
+func offers_split() -> bool:
+	return _split_pieces.visible
 
 
 ## Put these choices on the effect the stage shows.
@@ -272,7 +287,7 @@ func _rebuild_piece_bar() -> void:
 		_piece_bar.remove_child(child)
 		child.queue_free()
 	var sheets: Array = _entry.get("sheets", [])
-	_split_pieces.visible = sheets.size() > 1
+	_show_split()
 	if sheets.is_empty():
 		return
 	var group := ButtonGroup.new()
@@ -322,3 +337,7 @@ func _sync_controls() -> void:
 	_sustain.value = sustain_seconds
 	_sustain_val.text = "%.1fs" % sustain_seconds
 	_syncing_ui = false
+
+
+func _show_split() -> void:
+	_split_pieces.visible = _entry.get("sheets", []).size() > 1 and not _three_d

@@ -1,0 +1,207 @@
+{
+ "category": "Melee",
+ "durationMs": 2100.0,
+ "id": "whirlwind",
+ "integration": [
+  "Centred on the hero's pivot at the cell centre, already on the 3/4 plane (squash 0.57); move it with the hero and don't squash it again. Clockwise on screen; flip horizontally for a counter-clockwise spin.",
+  "Play whirl-start once (450 ms, 27 frames), then whirl-loop (600 ms, 36 frames) for as long as the spin lasts, then whirl-end (300 ms, 18 frames) when it stops. The three sheets share one clock: start's last frame flows into loop frame 0 and loop's last frame flows into end frame 0, so cut between them only on a loop boundary (wait for the loop's last frame before playing the end).",
+  "Hit timing: a ring passes any point around the hero every 150 ms; deal damage on that beat if the game ticks it.",
+  "Blend: holdout-multiply first, then light-additive; or the *-rgba sheets with normal blending. About 400 px on screen per 512 px cell."
+ ],
+ "loops": false,
+ "onScreenPx": 400.0,
+ "sample": {
+  "durationMs": 2100.0,
+  "fps": 60.0,
+  "height": 480.0,
+  "tracks": [
+   {
+    "crop": [],
+    "flipY": false,
+    "fromMs": 0.0,
+    "h": 400.0,
+    "loop": false,
+    "loopOffsetMs": 0.0,
+    "opacity": [],
+    "path": [],
+    "sheet": "whirl-start",
+    "toMs": 450.0,
+    "w": 400.0,
+    "x": 240.0,
+    "y": 240.0
+   },
+   {
+    "crop": [],
+    "flipY": false,
+    "fromMs": 450.0,
+    "h": 400.0,
+    "loop": true,
+    "loopOffsetMs": 0.0,
+    "opacity": [],
+    "path": [],
+    "sheet": "whirl-loop",
+    "toMs": 1650.0,
+    "w": 400.0,
+    "x": 240.0,
+    "y": 240.0
+   },
+   {
+    "crop": [],
+    "flipY": false,
+    "fromMs": 1650.0,
+    "h": 400.0,
+    "loop": false,
+    "loopOffsetMs": 0.0,
+    "opacity": [],
+    "path": [],
+    "sheet": "whirl-end",
+    "toMs": 1950.0,
+    "w": 400.0,
+    "x": 240.0,
+    "y": 240.0
+   }
+  ],
+  "width": 480.0
+ },
+ "sheets": [
+  {
+   "blend": "layered",
+   "drawScale": 0.7812,
+   "durationMs": 450.0,
+   "fps": 60.0,
+   "frames": 27.0,
+   "grid": {
+    "cellHeight": 128,
+    "cellWidth": 128,
+    "columns": 6.0,
+    "order": "row-major: frame 0 top-left, left to right, then top to bottom",
+    "rows": 5.0
+   },
+   "layers": [
+    {
+     "blend": "multiply",
+     "file": "whirl-start/holdout-multiply.webp",
+     "name": "holdout"
+    },
+    {
+     "blend": "additive",
+     "file": "whirl-start/light-additive.webp",
+     "name": "light"
+    }
+   ],
+   "loop": false,
+   "name": "whirl-start",
+   "onScreenPx": 400.0,
+   "pivot": {
+    "px": [
+     64.0,
+     64.0
+    ],
+    "source": "cell centre (no pivot stated)",
+    "x": 0.5,
+    "y": 0.5
+   },
+   "strip": 1.0,
+   "view": {
+    "alreadyApplied": true,
+    "rotationDeg": 0.0,
+    "squash": 1.0
+   }
+  },
+  {
+   "blend": "layered",
+   "drawScale": 0.7812,
+   "durationMs": 600.0,
+   "fps": 60.0,
+   "frames": 36.0,
+   "grid": {
+    "cellHeight": 128,
+    "cellWidth": 128,
+    "columns": 6.0,
+    "order": "row-major: frame 0 top-left, left to right, then top to bottom",
+    "rows": 6.0
+   },
+   "layers": [
+    {
+     "blend": "multiply",
+     "file": "whirl-loop/holdout-multiply.webp",
+     "name": "holdout"
+    },
+    {
+     "blend": "additive",
+     "file": "whirl-loop/light-additive.webp",
+     "name": "light"
+    }
+   ],
+   "loop": true,
+   "name": "whirl-loop",
+   "onScreenPx": 400.0,
+   "pivot": {
+    "px": [
+     64.0,
+     64.0
+    ],
+    "source": "cell centre (no pivot stated)",
+    "x": 0.5,
+    "y": 0.5
+   },
+   "strip": 1.0,
+   "view": {
+    "alreadyApplied": true,
+    "rotationDeg": 0.0,
+    "squash": 1.0
+   }
+  },
+  {
+   "blend": "layered",
+   "drawScale": 0.7812,
+   "durationMs": 300.0,
+   "fps": 60.0,
+   "frames": 18.0,
+   "grid": {
+    "cellHeight": 128,
+    "cellWidth": 128,
+    "columns": 5.0,
+    "order": "row-major: frame 0 top-left, left to right, then top to bottom",
+    "rows": 4.0
+   },
+   "layers": [
+    {
+     "blend": "multiply",
+     "file": "whirl-end/holdout-multiply.webp",
+     "name": "holdout"
+    },
+    {
+     "blend": "additive",
+     "file": "whirl-end/light-additive.webp",
+     "name": "light"
+    }
+   ],
+   "loop": false,
+   "name": "whirl-end",
+   "onScreenPx": 400.0,
+   "pivot": {
+    "px": [
+     64.0,
+     64.0
+    ],
+    "source": "cell centre (no pivot stated)",
+    "x": 0.5,
+    "y": 0.5
+   },
+   "strip": 1.0,
+   "view": {
+    "alreadyApplied": true,
+    "rotationDeg": 0.0,
+    "squash": 1.0
+   }
+  }
+ ],
+ "summary": "Physics first. Cause: the hero keeps spinning on the spot with the blade held out at waist height, about four turns a second (a ring every 150 ms, 270 degrees each); the edge moves fast enough to drag a trail of superheated air behind it. The magic imitates that trail as painted heat, the pack's ink and fire. Surface: air around the hero; nothing touches the ground. Energy: all along the blade's path, round and round; a little is flung off the edge as embers, out along the path and falling. Mark: each turn leaves one crescent whose fat white-gold head is the blade and whose tail cools behind it to orange and red over black ink; because the hero's body bobs and the blade tilts from turn to turn, each ring sits at its own radius and height, so two or three rings overlap like the coils of a whirlwind, never one ellipse traced twice (the one-shot spin attack is one ring that cools; this is a living stack of rings at different ages: one being drawn white-gold, one cooling orange and tearing, one burning away into embers). Pieces: torn crimson arcs drift off each cooling ring; embers flung off the edge along its path arc down under gravity and die. Timing: each ring is drawn by the blade over 150 ms, holds its head, cools tail first, and burns away along its arc from the tail to the head over its last 140 ms (330 ms in all). Three sheets share one clock: the start (the first ring draws itself on from nothing, three rings, 450 ms, ending exactly on the loop's first frame), the loop (four rings, 600 ms, seamless: four rings of 270 degrees are three whole turns) and the end (the spin stops: no new ring; the rings left in the air are flung a little wider and burn away from their tails, slower now they are released, 300 ms). Arrival: drawn on by the blade (never faded in). Exit: every ring burns away along its arc, its eaten edge glowing and crumbling into embers and ash. Facing the camera on the 3/4 ground (ground_squash 0.57), centred on the hero.",
+ "title": "Whirlwind",
+ "trial": {
+  "pack": "sword-combat",
+  "price": "$2.99",
+  "store": "https://thepixelgoblin.itch.io/sword-combat-vfx"
+ }
+}

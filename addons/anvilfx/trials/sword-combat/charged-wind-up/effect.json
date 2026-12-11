@@ -1,0 +1,89 @@
+{
+ "category": "Melee",
+ "durationMs": 983.3,
+ "id": "charged-wind-up",
+ "integration": [
+  "Drawn along the blade, facing right: the hilt at (0.28, 0.52) of the cell and the tip at (0.72, 0.52). Attach the hilt end to the hero's hand and rotate the sprite to the blade's angle in the wind-up pose (flip for left); scale it so 0.44 of the cell spans the blade. It is in the air, not on the ground: no squash.",
+  "Timing: full charge (glint and star) at 500 ms, frame 30 of 59 at 60 fps; scale the playback rate so frame 30 lands when the attack is charged. Start the heavy swing at or after frame 30; stop this sheet when the swing starts (the swing carries the heat away). If the charge is cancelled, let it play out: it bleeds off by itself.",
+  "Blend: holdout-multiply first, then light-additive; or the *-rgba sheets with normal blending. About 280 px on screen per 512 px cell.",
+  "Pairs well with the Heavy Cleave (play it from the full-charge frame)."
+ ],
+ "loops": false,
+ "onScreenPx": 280.0,
+ "sample": {
+  "durationMs": 983.333333333333,
+  "fps": 60.0,
+  "height": 256.0,
+  "tracks": [
+   {
+    "crop": [],
+    "flipY": false,
+    "fromMs": 0.0,
+    "h": 256.0,
+    "loop": false,
+    "loopOffsetMs": 0.0,
+    "opacity": [],
+    "path": [],
+    "sheet": "windup",
+    "toMs": 983.333333333333,
+    "w": 256.0,
+    "x": 128.0,
+    "y": 128.0
+   }
+  ],
+  "width": 256.0
+ },
+ "sheets": [
+  {
+   "blend": "layered",
+   "drawScale": 0.5469,
+   "durationMs": 983.3,
+   "fps": 60.0,
+   "frames": 59.0,
+   "grid": {
+    "cellHeight": 128,
+    "cellWidth": 128,
+    "columns": 8.0,
+    "order": "row-major: frame 0 top-left, left to right, then top to bottom",
+    "rows": 8.0
+   },
+   "layers": [
+    {
+     "blend": "multiply",
+     "file": "windup/holdout-multiply.webp",
+     "name": "holdout"
+    },
+    {
+     "blend": "additive",
+     "file": "windup/light-additive.webp",
+     "name": "light"
+    }
+   ],
+   "loop": false,
+   "name": "windup",
+   "onScreenPx": 280.0,
+   "pivot": {
+    "px": [
+     64.0,
+     64.0
+    ],
+    "source": "cell centre (no pivot stated)",
+    "x": 0.5,
+    "y": 0.5
+   },
+   "strip": 1.0,
+   "view": {
+    "alreadyApplied": true,
+    "rotationDeg": 0.0,
+    "squash": 1.0
+   }
+  }
+ ],
+ "summary": "Physics first. Cause: the hero holds the blade back before a heavy attack and draws heat into it; the magic imitates a forge in reverse: heat and soot pulled out of the air around the blade into the steel, which glows brighter the more it takes in. Surface: the blade (steel) and the air around it; nothing touches the ground. Energy: everything flows inward: wisps of ink smoke and ribbons of heat spiral in from around the blade, faster and hotter as they near it, and are absorbed; the blade stores it, glowing from the hilt toward the tip, and the excess rises off its top edge as flame licks (heat rises). Mark: a glowing blade line in a black ink sheath, thin edges and the tip hottest, licks curling up off it. Pieces: ink wisps that thicken and heat as they come in; embers spiralling in faster than the wisps; flame licks; at full charge a glint racing up the blade and a star at the tip. Timing: about 500 ms of gathering (the glow creeps from the hilt to the tip and brightens), full charge at 500 ms (glint and star), 200 ms held charged, then the stored heat bleeds away over 250 ms if the attack doesn't take it: 983 ms. Arrival: it condenses: wisps and embers appear far out as faint thin marks and thicken as they come in; the ink sheath condenses round the blade and the glow creeps up it from the hilt (never fades in). Exit: the heat bleeds off from the thin tip toward the hilt, the glow and sheath burning away into embers that rise and flakes of ash; in game the heavy swing usually takes the heat first (the cleave starts at full charge). Facing right in the air along the blade (no ground squash), the hilt at the left.",
+ "title": "Charged Wind-up",
+ "trial": {
+  "pack": "sword-combat",
+  "price": "$2.99",
+  "store": "https://thepixelgoblin.itch.io/sword-combat-vfx"
+ }
+}

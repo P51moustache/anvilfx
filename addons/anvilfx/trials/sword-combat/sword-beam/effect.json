@@ -1,0 +1,208 @@
+{
+ "category": "Projectiles",
+ "durationMs": 1783.3,
+ "id": "sword-beam",
+ "integration": [
+  "Three sheets: beam-in (83 ms, once as the sword swings), beam-loop (250 ms, loops while it flies), beam-out (300 ms, once at the end of its range or when blocked). Play them back to back on the same sprite; the in sheet ends on the loop's first frame and the out sheet starts from it.",
+  "Pivot: the crescent's front apex is at (0.72, 0.5) of the 512 px cell; it flies right (rotate the sprite to its flight direction). Horn to horn spans 0.5 of the cell; the after-images and sparks trail up to the cell's left edge.",
+  "About 260 px on screen per 512 px cell. Blend: holdout-multiply first, then light-additive; or the *-rgba sheets with normal blending.",
+  "Pairs well with the projectile impact (blade-arts-projectile-impact-fire) at each hit, and with the light combo's swipes as the swing that throws it.",
+  "Exit direction: the oldest part of each stroke disintegrates first, then the front travels along its path to the finishing tip. Mirror or rotate the entire effect, so this ordering follows either swing direction."
+ ],
+ "loops": false,
+ "onScreenPx": 260.0,
+ "sample": {
+  "durationMs": 1783.333,
+  "fps": 60.0,
+  "height": 310.0,
+  "tracks": [
+   {
+    "crop": [],
+    "flipY": false,
+    "fromMs": 0.0,
+    "h": 260.0,
+    "loop": false,
+    "loopOffsetMs": 0.0,
+    "opacity": [],
+    "path": [],
+    "sheet": "beam-in",
+    "toMs": 83.333,
+    "w": 260.0,
+    "x": 155.0,
+    "y": 155.0
+   },
+   {
+    "crop": [],
+    "flipY": false,
+    "fromMs": 83.333,
+    "h": 260.0,
+    "loop": true,
+    "loopOffsetMs": 0.0,
+    "opacity": [],
+    "path": [],
+    "sheet": "beam-loop",
+    "toMs": 1333.333,
+    "w": 260.0,
+    "x": 155.0,
+    "y": 155.0
+   },
+   {
+    "crop": [],
+    "flipY": false,
+    "fromMs": 1333.333,
+    "h": 260.0,
+    "loop": false,
+    "loopOffsetMs": 0.0,
+    "opacity": [],
+    "path": [],
+    "sheet": "beam-out",
+    "toMs": 1633.333,
+    "w": 260.0,
+    "x": 155.0,
+    "y": 155.0
+   }
+  ],
+  "width": 310.0
+ },
+ "sheets": [
+  {
+   "blend": "layered",
+   "drawScale": 0.5078,
+   "durationMs": 83.3,
+   "fps": 60.0,
+   "frames": 5.0,
+   "grid": {
+    "cellHeight": 128,
+    "cellWidth": 128,
+    "columns": 5.0,
+    "order": "row-major: frame 0 top-left, left to right, then top to bottom",
+    "rows": 1.0
+   },
+   "layers": [
+    {
+     "blend": "multiply",
+     "file": "beam-in/holdout-multiply.webp",
+     "name": "holdout"
+    },
+    {
+     "blend": "additive",
+     "file": "beam-in/light-additive.webp",
+     "name": "light"
+    }
+   ],
+   "loop": false,
+   "name": "beam-in",
+   "onScreenPx": 260.0,
+   "pivot": {
+    "px": [
+     64.0,
+     64.0
+    ],
+    "source": "cell centre (no pivot stated)",
+    "x": 0.5,
+    "y": 0.5
+   },
+   "strip": 1.0,
+   "view": {
+    "alreadyApplied": true,
+    "rotationDeg": 0.0,
+    "squash": 1.0
+   }
+  },
+  {
+   "blend": "layered",
+   "drawScale": 0.5078,
+   "durationMs": 250.0,
+   "fps": 60.0,
+   "frames": 15.0,
+   "grid": {
+    "cellHeight": 128,
+    "cellWidth": 128,
+    "columns": 5.0,
+    "order": "row-major: frame 0 top-left, left to right, then top to bottom",
+    "rows": 3.0
+   },
+   "layers": [
+    {
+     "blend": "multiply",
+     "file": "beam-loop/holdout-multiply.webp",
+     "name": "holdout"
+    },
+    {
+     "blend": "additive",
+     "file": "beam-loop/light-additive.webp",
+     "name": "light"
+    }
+   ],
+   "loop": true,
+   "name": "beam-loop",
+   "onScreenPx": 260.0,
+   "pivot": {
+    "px": [
+     64.0,
+     64.0
+    ],
+    "source": "cell centre (no pivot stated)",
+    "x": 0.5,
+    "y": 0.5
+   },
+   "strip": 1.0,
+   "view": {
+    "alreadyApplied": true,
+    "rotationDeg": 0.0,
+    "squash": 1.0
+   }
+  },
+  {
+   "blend": "layered",
+   "drawScale": 0.5078,
+   "durationMs": 300.0,
+   "fps": 60.0,
+   "frames": 18.0,
+   "grid": {
+    "cellHeight": 128,
+    "cellWidth": 128,
+    "columns": 6.0,
+    "order": "row-major: frame 0 top-left, left to right, then top to bottom",
+    "rows": 3.0
+   },
+   "layers": [
+    {
+     "blend": "multiply",
+     "file": "beam-out/holdout-multiply.webp",
+     "name": "holdout"
+    },
+    {
+     "blend": "additive",
+     "file": "beam-out/light-additive.webp",
+     "name": "light"
+    }
+   ],
+   "loop": false,
+   "name": "beam-out",
+   "onScreenPx": 260.0,
+   "pivot": {
+    "px": [
+     64.0,
+     64.0
+    ],
+    "source": "cell centre (no pivot stated)",
+    "x": 0.5,
+    "y": 0.5
+   },
+   "strip": 1.0,
+   "view": {
+    "alreadyApplied": true,
+    "rotationDeg": 0.0,
+    "squash": 1.0
+   }
+  }
+ ],
+ "summary": "Physics: the magic imitates the swing itself thrown off the blade: the swipe's crescent of heat, cut free of the sword and carrying the swing's momentum forward. Cause: a hard horizontal slash whose edge keeps cutting the air in front of it. Surface: air only. Energy: all forward: the leading convex edge is the cutting edge, white-hot and licking where it bites the air; behind it the heat thins and cools to red at the horns (heat glows longest where it is thickest, the middle), and the trailing concave side is the ink, torn ragged by the air rushing past, tearing off in tatters that are left behind. Mark: a crescent convex forward, horns swept back; after-images of it left behind each cycle, cooling and breaking. Pieces: sparks peel off the horns and the back edge and are left behind (streaking back and sinking a little), cooling in about 150 ms; the horns trail short streaks of heat. Timing: a 250 ms loop while it flies. Start: one stroke cuts it out of the air, a thin white-hot line drawn from the top horn to the bottom in two frames, which then opens into the full crescent (83 ms). End: it runs out of momentum and frays: the thin horns go first, then the back, the cutting edge last, each piece tearing into flecks that are thrown on forward along its flight and wink out (300 ms). Drawn flying right; the game moves and rotates the sprite.",
+ "title": "Sword Beam",
+ "trial": {
+  "pack": "sword-combat",
+  "price": "$2.99",
+  "store": "https://thepixelgoblin.itch.io/sword-combat-vfx"
+ }
+}

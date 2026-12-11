@@ -1,0 +1,90 @@
+{
+ "category": "Melee",
+ "durationMs": 633.3,
+ "id": "execution-blow",
+ "integration": [
+  "Play centred on the target on the killing blow, upright (screen plane), rotated so the line runs along the swing (drawn lower left to upper right; flip for swings the other way). The line runs corner to corner of the cell through its centre; scale so it spans the target and some air either side (about 420 px on screen per 512 px cell).",
+  "Hit-stop: the line is whole on frame 1 (17 ms) and holds still until 117 ms; freeze the attacker, the target and the camera for that time, then release everything on frame 7 when it bursts (a screen shake there sells it). 633 ms (38 frames at 60 fps).",
+  "Blend: holdout-multiply first, then light-additive; or the *-rgba sheets with normal blending. Play one at a time.",
+  "Pairs well with the Death Burst on the target after the release.",
+  "Exit direction: the oldest part of each stroke disintegrates first, then the front travels along its path to the finishing tip. Mirror or rotate the entire effect, so this ordering follows either swing direction."
+ ],
+ "loops": false,
+ "onScreenPx": 420.0,
+ "sample": {
+  "durationMs": 633.333333333333,
+  "fps": 60.0,
+  "height": 256.0,
+  "tracks": [
+   {
+    "crop": [],
+    "flipY": false,
+    "fromMs": 0.0,
+    "h": 256.0,
+    "loop": false,
+    "loopOffsetMs": 0.0,
+    "opacity": [],
+    "path": [],
+    "sheet": "execution",
+    "toMs": 633.333333333333,
+    "w": 256.0,
+    "x": 128.0,
+    "y": 128.0
+   }
+  ],
+  "width": 256.0
+ },
+ "sheets": [
+  {
+   "blend": "layered",
+   "drawScale": 0.8203,
+   "durationMs": 633.3,
+   "fps": 60.0,
+   "frames": 38.0,
+   "grid": {
+    "cellHeight": 128,
+    "cellWidth": 128,
+    "columns": 7.0,
+    "order": "row-major: frame 0 top-left, left to right, then top to bottom",
+    "rows": 6.0
+   },
+   "layers": [
+    {
+     "blend": "multiply",
+     "file": "execution/holdout-multiply.webp",
+     "name": "holdout"
+    },
+    {
+     "blend": "additive",
+     "file": "execution/light-additive.webp",
+     "name": "light"
+    }
+   ],
+   "loop": false,
+   "name": "execution",
+   "onScreenPx": 420.0,
+   "pivot": {
+    "px": [
+     64.0,
+     64.0
+    ],
+    "source": "cell centre (no pivot stated)",
+    "x": 0.5,
+    "y": 0.5
+   },
+   "strip": 1.0,
+   "view": {
+    "alreadyApplied": true,
+    "rotationDeg": 0.0,
+    "squash": 1.0
+   }
+  }
+ ],
+ "summary": "Physics first. Cause: a full-weight finishing swing, the edge drawn through the whole target in one stroke, so fast that the cut is complete before anything reacts. Surface: the enemy's body, upright, filling the cell. Energy: first all of it is stored in the cut (the hit-stop: the world freezes on the clean line); then it is released at once along the whole length: the body parts along the line and everything it held is thrown off both sides of it, more toward the swing's side, at the same instant. Mark: one long, clean, straight white-hot line corner to corner, tapering at both ends; when it bursts, a gaping gash with heavy inked lips. Pieces: heavy ink masses flung off both sides (they land glowing and cool to black), hot gouts sprayed out and drooping, ink flecks tumbling out and falling, embers and sparks thrown from along the whole line; a flash along the line at the release. Timing: the line strikes in one frame (frame 0 half drawn, frame 1 whole), freezes for 100 ms with only a glint running along it, bursts on frame 7 (a flash along its whole length, the ink and spray thrown), spreads for 100 ms, cools for 150 ms and crumbles away over 250 ms: 633 ms. Arrival: the line draws on in one frame. Exit: the gash and its ink crumble from the line's thin ends toward its middle, burning orange at the bite and shedding embers and ash; never a fade. Upright on the target, drawn running lower left to upper right; the game rotates and flips it.",
+ "title": "Execution Blow",
+ "trial": {
+  "pack": "sword-combat",
+  "price": "$2.99",
+  "store": "https://thepixelgoblin.itch.io/sword-combat-vfx"
+ }
+}

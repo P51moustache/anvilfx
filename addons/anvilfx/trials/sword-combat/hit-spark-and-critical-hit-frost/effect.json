@@ -1,0 +1,163 @@
+{
+ "category": "Melee",
+ "durationMs": 1100.0,
+ "id": "hit-spark-and-critical-hit-frost",
+ "integration": [
+  "Play on the enemy at the point of contact, upright (screen plane), rotated so the spray flies along the blade's travel (drawn flying right). The contact point is left of the cell centre: x 0.34 of the cell for the hit spark, 0.32 for the critical hit.",
+  "The critical hit opens with two frames of hit-stop on its star; if the game freezes the attacker and target for a hit-stop, freeze them for those 33 ms.",
+  "Blend: holdout-multiply first, then light-additive and sparks-additive; or the *-rgba sheets with normal blending.",
+  "Sizes: the hit spark at about 160 px on screen per 512 px cell, the critical hit at about 256 px. Hit sparks overlap freely; play at most one critical hit per target at once."
+ ],
+ "loops": false,
+ "onScreenPx": 256.0,
+ "sample": {
+  "durationMs": 1100.0,
+  "fps": 60.0,
+  "height": 360.0,
+  "tracks": [
+   {
+    "crop": [],
+    "flipY": false,
+    "fromMs": 0.0,
+    "h": 160.0,
+    "loop": false,
+    "loopOffsetMs": 0.0,
+    "opacity": [],
+    "path": [],
+    "sheet": "hit-spark",
+    "toMs": 150.0,
+    "w": 160.0,
+    "x": 300.0,
+    "y": 180.0
+   },
+   {
+    "crop": [],
+    "flipY": false,
+    "fromMs": 260.0,
+    "h": 160.0,
+    "loop": false,
+    "loopOffsetMs": 0.0,
+    "opacity": [],
+    "path": [],
+    "sheet": "hit-spark",
+    "toMs": 410.0,
+    "w": 160.0,
+    "x": 300.0,
+    "y": 180.0
+   },
+   {
+    "crop": [],
+    "flipY": false,
+    "fromMs": 560.0,
+    "h": 256.0,
+    "loop": false,
+    "loopOffsetMs": 0.0,
+    "opacity": [],
+    "path": [],
+    "sheet": "critical-hit",
+    "toMs": 810.0,
+    "w": 256.0,
+    "x": 300.0,
+    "y": 180.0
+   }
+  ],
+  "width": 640.0
+ },
+ "sheets": [
+  {
+   "blend": "layered",
+   "drawScale": 0.3125,
+   "durationMs": 150.0,
+   "fps": 60.0,
+   "frames": 9.0,
+   "grid": {
+    "cellHeight": 128,
+    "cellWidth": 128,
+    "columns": 3.0,
+    "order": "row-major: frame 0 top-left, left to right, then top to bottom",
+    "rows": 3.0
+   },
+   "layers": [
+    {
+     "blend": "multiply",
+     "file": "hit-spark/holdout-multiply.webp",
+     "name": "holdout"
+    },
+    {
+     "blend": "additive",
+     "file": "hit-spark/light-additive.webp",
+     "name": "light"
+    }
+   ],
+   "loop": false,
+   "name": "hit-spark",
+   "onScreenPx": 160.0,
+   "pivot": {
+    "px": [
+     64.0,
+     64.0
+    ],
+    "source": "cell centre (no pivot stated)",
+    "x": 0.5,
+    "y": 0.5
+   },
+   "strip": 1.0,
+   "view": {
+    "alreadyApplied": true,
+    "rotationDeg": 0.0,
+    "squash": 1.0
+   }
+  },
+  {
+   "blend": "layered",
+   "drawScale": 0.5,
+   "durationMs": 250.0,
+   "fps": 60.0,
+   "frames": 15.0,
+   "grid": {
+    "cellHeight": 128,
+    "cellWidth": 128,
+    "columns": 5.0,
+    "order": "row-major: frame 0 top-left, left to right, then top to bottom",
+    "rows": 3.0
+   },
+   "layers": [
+    {
+     "blend": "multiply",
+     "file": "critical-hit/holdout-multiply.webp",
+     "name": "holdout"
+    },
+    {
+     "blend": "additive",
+     "file": "critical-hit/light-additive.webp",
+     "name": "light"
+    }
+   ],
+   "loop": false,
+   "name": "critical-hit",
+   "onScreenPx": 256.0,
+   "pivot": {
+    "px": [
+     64.0,
+     64.0
+    ],
+    "source": "cell centre (no pivot stated)",
+    "x": 0.5,
+    "y": 0.5
+   },
+   "strip": 1.0,
+   "view": {
+    "alreadyApplied": true,
+    "rotationDeg": 0.0,
+    "squash": 1.0
+   }
+  }
+ ],
+ "summary": "Two impacts that play on the enemy at the point of contact, upright at body height and spraying away from the attacker (drawn flying right; the game rotates them to the hit direction). The hit spark is small and quick for every landed hit: a lopsided white-hot impact star over black ink, an ink-backed spray flung forward, a short crescent shock arc and a few ice motes, gone in 150 ms. The critical hit is the same family made unmistakable: two frames of hit-stop on a big jagged white star, then a wide crescent arc, heavy forward sprays with a back-spray, many ice motes and torn deep blue arcs, 250 ms. Both use the new hand-inked impact star and spray brushes.",
+ "title": "Hit Spark and Critical Hit (Frost)",
+ "trial": {
+  "pack": "sword-combat",
+  "price": "$2.99",
+  "store": "https://thepixelgoblin.itch.io/sword-combat-vfx"
+ }
+}

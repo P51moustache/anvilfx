@@ -3,6 +3,7 @@ extends Control
 ## The import dialog's live preview: a sheet's frames cycling on a floor at the chosen frame rate and blend, fitted
 ## to the box, with the pivot marked. It reads the grid as typed, so a wrong column count shows at once.
 
+const Look = preload("look.gd")
 const PIVOT_MARK = 6.0
 const PIVOT_COLOR = Color(1.0, 0.45, 0.35, 0.9)
 
@@ -22,7 +23,7 @@ var additive: bool = false:
 		(_sprite.material as CanvasItemMaterial).blend_mode = \
 				CanvasItemMaterial.BLEND_MODE_ADD if value else CanvasItemMaterial.BLEND_MODE_MIX
 var pivot := Vector2(0.5, 0.5)
-var floor_color := Color("0b1626")
+var floor_color := Look.GROUND
 
 var _time := 0.0
 var _sprite := _Frame.new()

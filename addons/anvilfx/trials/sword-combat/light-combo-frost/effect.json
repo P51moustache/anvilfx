@@ -1,0 +1,266 @@
+{
+ "category": "Melee",
+ "durationMs": 1150.0,
+ "id": "light-combo-frost",
+ "integration": [
+  "Every sheet is drawn facing right around the hero's pivot at the cell centre: rotate (and flip for a left-handed swing) to the attack direction; the swipes and the slam already lie on a 3/4 ground (squash 0.57), so don't squash them again.",
+  "Blend: draw holdout-multiply first (multiply; white is transparent), then light-additive and sparks-additive (additive); or use the *-rgba sheets with normal blending.",
+  "Timing: each swipe starts on its attack's active frame; in the sample the hits are 230 and 240 ms apart. hit-3-slam is a standalone ground slam: centre it on whatever lands (it pairs well with hit-3-finisher, about 67 ms in).",
+  "Sizes: hits 1 and 2 at about 256 px on screen per 512 px cell; the finisher and the slam at about 320 px."
+ ],
+ "loops": false,
+ "onScreenPx": 320.0,
+ "sample": {
+  "durationMs": 1150.0,
+  "fps": 60.0,
+  "height": 420.0,
+  "tracks": [
+   {
+    "crop": [],
+    "flipY": false,
+    "fromMs": 0.0,
+    "h": 256.0,
+    "loop": false,
+    "loopOffsetMs": 0.0,
+    "opacity": [],
+    "path": [],
+    "sheet": "hit-1-forehand",
+    "toMs": 200.0,
+    "w": 256.0,
+    "x": 320.0,
+    "y": 210.0
+   },
+   {
+    "crop": [],
+    "flipY": false,
+    "fromMs": 230.0,
+    "h": 256.0,
+    "loop": false,
+    "loopOffsetMs": 0.0,
+    "opacity": [],
+    "path": [],
+    "sheet": "hit-2-backhand",
+    "toMs": 430.0,
+    "w": 256.0,
+    "x": 320.0,
+    "y": 210.0
+   },
+   {
+    "crop": [],
+    "flipY": false,
+    "fromMs": 470.0,
+    "h": 320.0,
+    "loop": false,
+    "loopOffsetMs": 0.0,
+    "opacity": [],
+    "path": [],
+    "sheet": "hit-3-finisher",
+    "toMs": 803.0,
+    "w": 320.0,
+    "x": 320.0,
+    "y": 210.0
+   }
+  ],
+  "width": 640.0
+ },
+ "sheets": [
+  {
+   "blend": "layered",
+   "drawScale": 0.5,
+   "durationMs": 200.0,
+   "fps": 60.0,
+   "frames": 12.0,
+   "grid": {
+    "cellHeight": 128,
+    "cellWidth": 128,
+    "columns": 4.0,
+    "order": "row-major: frame 0 top-left, left to right, then top to bottom",
+    "rows": 3.0
+   },
+   "layers": [
+    {
+     "blend": "multiply",
+     "file": "hit-1-forehand/holdout-multiply.webp",
+     "name": "holdout"
+    },
+    {
+     "blend": "additive",
+     "file": "hit-1-forehand/light-additive.webp",
+     "name": "light"
+    },
+    {
+     "blend": "additive",
+     "file": "hit-1-forehand/sparks-additive.webp",
+     "name": "sparks"
+    }
+   ],
+   "loop": false,
+   "name": "hit-1-forehand",
+   "onScreenPx": 256.0,
+   "pivot": {
+    "px": [
+     64.0,
+     64.0
+    ],
+    "source": "cell centre (no pivot stated)",
+    "x": 0.5,
+    "y": 0.5
+   },
+   "strip": 1.0,
+   "view": {
+    "alreadyApplied": true,
+    "rotationDeg": 0.0,
+    "squash": 1.0
+   }
+  },
+  {
+   "blend": "layered",
+   "drawScale": 0.5,
+   "durationMs": 200.0,
+   "fps": 60.0,
+   "frames": 12.0,
+   "grid": {
+    "cellHeight": 128,
+    "cellWidth": 128,
+    "columns": 4.0,
+    "order": "row-major: frame 0 top-left, left to right, then top to bottom",
+    "rows": 3.0
+   },
+   "layers": [
+    {
+     "blend": "multiply",
+     "file": "hit-2-backhand/holdout-multiply.webp",
+     "name": "holdout"
+    },
+    {
+     "blend": "additive",
+     "file": "hit-2-backhand/light-additive.webp",
+     "name": "light"
+    },
+    {
+     "blend": "additive",
+     "file": "hit-2-backhand/sparks-additive.webp",
+     "name": "sparks"
+    }
+   ],
+   "loop": false,
+   "name": "hit-2-backhand",
+   "onScreenPx": 256.0,
+   "pivot": {
+    "px": [
+     64.0,
+     64.0
+    ],
+    "source": "cell centre (no pivot stated)",
+    "x": 0.5,
+    "y": 0.5
+   },
+   "strip": 1.0,
+   "view": {
+    "alreadyApplied": true,
+    "rotationDeg": 0.0,
+    "squash": 1.0
+   }
+  },
+  {
+   "blend": "layered",
+   "drawScale": 0.625,
+   "durationMs": 333.3,
+   "fps": 60.0,
+   "frames": 20.0,
+   "grid": {
+    "cellHeight": 128,
+    "cellWidth": 128,
+    "columns": 5.0,
+    "order": "row-major: frame 0 top-left, left to right, then top to bottom",
+    "rows": 4.0
+   },
+   "layers": [
+    {
+     "blend": "multiply",
+     "file": "hit-3-finisher/holdout-multiply.webp",
+     "name": "holdout"
+    },
+    {
+     "blend": "additive",
+     "file": "hit-3-finisher/light-additive.webp",
+     "name": "light"
+    },
+    {
+     "blend": "additive",
+     "file": "hit-3-finisher/sparks-additive.webp",
+     "name": "sparks"
+    }
+   ],
+   "loop": false,
+   "name": "hit-3-finisher",
+   "onScreenPx": 320.0,
+   "pivot": {
+    "px": [
+     64.0,
+     64.0
+    ],
+    "source": "cell centre (no pivot stated)",
+    "x": 0.5,
+    "y": 0.5
+   },
+   "strip": 1.0,
+   "view": {
+    "alreadyApplied": true,
+    "rotationDeg": 0.0,
+    "squash": 1.0
+   }
+  },
+  {
+   "blend": "layered",
+   "drawScale": 0.625,
+   "durationMs": 250.0,
+   "fps": 60.0,
+   "frames": 15.0,
+   "grid": {
+    "cellHeight": 128,
+    "cellWidth": 128,
+    "columns": 5.0,
+    "order": "row-major: frame 0 top-left, left to right, then top to bottom",
+    "rows": 3.0
+   },
+   "layers": [
+    {
+     "blend": "multiply",
+     "file": "hit-3-slam/holdout-multiply.webp",
+     "name": "holdout"
+    },
+    {
+     "blend": "additive",
+     "file": "hit-3-slam/light-additive.webp",
+     "name": "light"
+    }
+   ],
+   "loop": false,
+   "name": "hit-3-slam",
+   "onScreenPx": 320.0,
+   "pivot": {
+    "px": [
+     64.0,
+     64.0
+    ],
+    "source": "cell centre (no pivot stated)",
+    "x": 0.5,
+    "y": 0.5
+   },
+   "strip": 1.0,
+   "view": {
+    "alreadyApplied": true,
+    "rotationDeg": 0.0,
+    "squash": 0.57
+   }
+  }
+ ],
+ "summary": "Three sword swipes that chain into a combo, painted as bold black ink under frost. Each swipe snaps in white-ice, the tail cools first through cyan into deep blue while the fat head holds its heat, the body thins to a line, and deep blue fragments and ice motes are left behind. Hits 1 and 2 are quick (200 ms) forehand and backhand cuts; hit 3 is the finisher: a wider, heavier sweep that holds its heat longer (333 ms). All three lie on the ground in a 3/4 view, face right around a centred pivot, and read on dark dungeon stone and bright sand alike.",
+ "title": "Light Combo (Frost)",
+ "trial": {
+  "pack": "sword-combat",
+  "price": "$2.99",
+  "store": "https://thepixelgoblin.itch.io/sword-combat-vfx"
+ }
+}

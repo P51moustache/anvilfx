@@ -6,7 +6,7 @@ extends Node
 ## a looping one), so after warm-up nothing is built or freed during play.
 ##
 ## A node coming back is stopped, taken out of the tree, and set back to how its scene made it: transform, tint,
-## draw order, every playback and layer option, and any `finished` connections its last user made. So a reused node
+## draw order, every playback and layer option, and any connections its last user made to its signals (`finished`, `event`, a spawn sound's hook). So a reused node
 ## behaves exactly like a fresh one. AnvilFX.spawn() puts one of these under the tree's root the first time.
 
 const NODE_NAME = "AnvilFXPool"
@@ -15,11 +15,12 @@ const NODE_NAME = "AnvilFXPool"
 const MAX_IDLE_PER_SCENE = 256
 const POOL_META = &"anvilfx_pool_scene"   # set on every node this pool made; holds its scene's key
 const IDLE_META = &"anvilfx_pool_idle"     # set while the node sits idle here, so a double release is harmless
-## The node properties a spawn can change, put back on release. Layer overrides are reset with reset_layers().
+## The node properties a spawn can change, put back on release (those a node has: AnvilFXEffect or
+## AnvilFXEffect3D). Layer overrides are reset with reset_layers().
 const RESET_PROPERTIES = ["position", "rotation", "scale", "skew", "visible", "modulate", "self_modulate",
 		"z_index", "z_as_relative", "process_mode", "autoplay", "repeat", "flip_h", "speed_scale",
 		"sustain_seconds", "sustain_hold", "holdout_opacity", "light_opacity", "trim_start_ms", "trim_end_ms",
-		"ignore_time_scale", "free_when_finished", "pieces"]
+		"ignore_time_scale", "free_when_finished", "pieces", "billboard", "pixel_size", "depth_pull", "aim", "roll"]
 
 static var _current: Node = null   # the live pool, found before its deferred add lands
 
@@ -44,8 +45,8 @@ static func of(tree: SceneTree) -> Node:
 
 
 ## An effect node for `scene`, out of the tree: an idle one when there is one, else a new one. Returns null when
-## the scene's root is not an AnvilFXEffect.
-func take(scene: PackedScene) -> AnvilFXEffect:
+## the scene's root is not an AnvilFXEffect or AnvilFXEffect3D.
+func take(scene: PackedScene) -> Node:
 	var key := _key(scene)
 	var idle: Array = _idle.get(key, [])
 	while not idle.is_empty():
@@ -66,10 +67,12 @@ func fill(scene: PackedScene, count: int) -> void:
 		_park(node)
 
 
-func _make(scene: PackedScene) -> AnvilFXEffect:
+func _make(scene: PackedScene) -> Node:
 	var key := _key(scene)
-	var node := scene.instantiate() as AnvilFXEffect
-	if node == null:
+	var node := scene.instantiate()
+	if not (node is AnvilFXEffect or node is AnvilFXEffect3D):
+		if node:
+			node.free()
 		return null
 	_built += 1
 	if not _pristine.has(key):
@@ -85,7 +88,7 @@ static func is_pooled(node: Node) -> bool:
 
 
 ## Stop `node` and keep it for the next spawn of its scene. Safe to call twice or on a node being freed.
-func release(node: AnvilFXEffect) -> void:
+func release(node: Node) -> void:
 	if not is_instance_valid(node) or node.is_queued_for_deletion() or node.has_meta(IDLE_META):
 		return
 	if not is_pooled(node):
@@ -109,7 +112,7 @@ func built_count() -> int:
 	return _built
 
 
-func _park(node: AnvilFXEffect) -> void:
+func _park(node: Node) -> void:
 	var key = node.get_meta(POOL_META)
 	var idle: Array = _idle.get(key, [])
 	if idle.size() >= MAX_IDLE_PER_SCENE:
@@ -120,7 +123,7 @@ func _park(node: AnvilFXEffect) -> void:
 	_idle[key] = idle
 
 
-func _reset(node: AnvilFXEffect) -> void:
+func _reset(node: Node) -> void:
 	var pristine: Dictionary = _pristine.get(node.get_meta(POOL_META), {})
 	for property in pristine:   # only what changed: each effect setter re-applies the layers
 		var value = pristine[property]
@@ -128,21 +131,25 @@ func _reset(node: AnvilFXEffect) -> void:
 			node.set(property, value.duplicate(true) if value is Dictionary else value)
 	if node.has_layer_overrides():
 		node.reset_layers()
-	for connection in node.finished.get_connections():   # drop the last user's hooks, keep the pool's own
-		var callable: Callable = connection["callable"]
-		if callable.get_object() != self:
-			node.finished.disconnect(callable)
+	for info in node.get_script().get_script_signal_list():   # drop the last user's hooks, keep the pool's own
+		var hook := Signal(node, info["name"])
+		for connection in hook.get_connections():
+			var callable: Callable = connection["callable"]
+			if callable.get_object() != self:
+				hook.disconnect(callable)
 
 
-static func _snapshot(node: AnvilFXEffect) -> Dictionary:
+static func _snapshot(node: Node) -> Dictionary:
 	var out := {}
 	for property in RESET_PROPERTIES:
+		if not property in node:
+			continue
 		var value = node.get(property)
 		out[property] = value.duplicate(true) if value is Dictionary else value
 	return out
 
 
-func _on_finished(node: AnvilFXEffect) -> void:
+func _on_finished(node: Node) -> void:
 	release.call_deferred(node)   # it ends inside its own _process; leave the tree after that
 
 

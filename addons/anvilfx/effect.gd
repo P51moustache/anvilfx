@@ -19,12 +19,21 @@ extends Node2D
 
 ## Emitted when a one-pass effect ends (never for one that repeats).
 signal finished
+## Emitted when playback reaches a frame the effect names in its effect.json, such as "impact" on the frame a hit
+## lands: deal damage, play a sound or start a hit-stop on it rather than after a guessed delay. Follows speed,
+## trims, piece delays and every replay; a looping sheet fires it each cycle. event_frames() lists them.
+##
+##     $Hit.event.connect(func(name): if name == "impact": target.take_damage(10))
+signal event(name: String)
 
 ## AS_MADE: looping sheets loop and one-shots play once. LOOP: replay forever. ONCE: one pass, then `finished`.
 enum Repeat { AS_MADE, LOOP, ONCE }
 
 const SheetPlayer = preload("sheet_player.gd")
 const SamplePlayer = preload("sample_player.gd")
+const FrameEvents = preload("frame_events.gd")
+const TrialMark = preload("trial_mark.gd")
+const GamePalette = preload("game_palette.gd")
 const EDITOR_PAUSE_MS = 700.0   # bare gap before a one-shot replays in the editor, so its end reads
 const PIECE_DEFAULTS = {
 	"enabled": true,
@@ -94,6 +103,12 @@ const PIECE_DEFAULTS = {
 		trim_end_ms = maxf(0.0, value)
 		_apply_customizations()
 @export_group("")
+## Recolour the effect toward the game's palette, picked from a screenshot in the AnvilFX dock and kept in Project
+## Settings (anvilfx/game_palette). Off plays it in its colours as made. Changes to the palette show at once.
+@export var match_game_colours: bool = true:
+	set(value):
+		match_game_colours = value
+		_apply_palette()
 ## Mirror the effect left to right around its origin, for a character facing left in a side view. Use it rather
 ## than a negative scale.x, which also mirrors the node's children.
 @export var flip_h: bool = false:
@@ -124,11 +139,17 @@ const PIECE_DEFAULTS = {
 ## The editor replays an effect when it ends, so it keeps reading in the viewport. The AnvilFX dock's preview
 ## turns this off so its Loop box is honoured.
 var editor_replay: bool = true
+## A trial effect (is_trial()) wears the "AnvilFX trial" mark under it; the dock's small cards turn it off.
+var show_trial_mark: bool = true:
+	set(value):
+		show_trial_mark = value
+		_show_trial_mark()
 
 var _player = null            # a SheetPlayer or SamplePlayer
 var _restart_ms: float = -1.0
 var _layer_enabled: Dictionary = {}
 var _layer_opacity: Dictionary = {}
+var _trial_mark: Node2D = null
 
 
 func _ready() -> void:
@@ -222,6 +243,25 @@ func seek_frame(index: int) -> void:
 ## Playing at a set rate: `speed_scale = wanted_fps / authored_fps()`.
 func authored_fps() -> float:
 	return float(_player.fps) if _player else 0.0
+
+
+## The events one pass fires, [{"name", "frame"}] in frame order, with frames numbered as current_frame() counts them.
+func event_frames() -> Array[Dictionary]:
+	if _player == null:
+		return [] as Array[Dictionary]
+	return _player.event_frames()
+
+
+## The names of the events the chosen effect (or sheet) can fire, from its effect.json.
+func event_names() -> PackedStringArray:
+	var names := PackedStringArray()
+	for entry in _data().get("sheets", []):
+		if sheet != "" and String(entry["name"]) != sheet:
+			continue
+		for each in FrameEvents.read(entry):
+			if not each["name"] in names:
+				names.append(each["name"])
+	return names
 
 
 ## The sheet names of the chosen effect, in pack order.
@@ -415,6 +455,7 @@ func unpack_pieces(target_parent: Node = null) -> Array[AnvilFXEffect]:
 		child.trim_end_ms = trim_end_ms
 		child.flip_h = flip_h
 		child.ignore_time_scale = ignore_time_scale
+		child.match_game_colours = match_game_colours
 		child.preview_in_editor = preview_in_editor
 		child.editor_replay = editor_replay
 		child.position = placement.get("position", Vector2.ZERO) as Vector2
@@ -426,6 +467,8 @@ func unpack_pieces(target_parent: Node = null) -> Array[AnvilFXEffect]:
 		var op := float(placement.get("opacity", 1.0))
 		if not is_equal_approx(op, 1.0):
 			child.set_piece_opacity(sname, op)
+		if parent == self:
+			child.event.connect(event.emit)   # the whole effect still fires its pieces' events
 		parent.add_child(child, true)
 		created.append(child)
 	if parent == self and _player != null:
@@ -441,6 +484,22 @@ func bounds() -> Rect2:
 		return Rect2()
 	var box: Rect2 = _player.bounds()
 	return Rect2(box.position * _player.scale, box.size * _player.scale).abs()   # abs: flip_h mirrors x
+
+
+## A paid pack's low-resolution trial copy (addons/anvilfx/trials/), which wears the "AnvilFX trial" mark.
+func is_trial() -> bool:
+	return TrialMark.is_trial(_data())
+
+
+## The mark under a trial effect. An unpacked piece leaves it to the whole effect it belongs to.
+func _show_trial_mark() -> void:
+	var wanted := show_trial_mark and is_trial() and not get_parent() is AnvilFXEffect
+	if wanted and _trial_mark == null:
+		_trial_mark = TrialMark.new()
+		add_child(_trial_mark, false, INTERNAL_MODE_BACK)
+	if _trial_mark:
+		_trial_mark.visible = wanted
+		_trial_mark.place(bounds())
 
 
 func _unpacked_pieces() -> Array[AnvilFXEffect]:
@@ -484,8 +543,10 @@ func _rebuild() -> void:
 		_player = null
 	_restart_ms = -1.0
 	if not _unpacked_pieces().is_empty():
+		_show_trial_mark()
 		return
 	_player = _make_player()
+	_show_trial_mark()
 	if _player == null:
 		return
 	_player.speed_scale = speed_scale
@@ -493,9 +554,12 @@ func _rebuild() -> void:
 	_player.sustain_hold = sustain_hold
 	_player.unscaled_time = ignore_time_scale
 	_apply_customizations()
+	_apply_palette()
 	_player.finished.connect(_on_player_finished)
+	_player.event.connect(event.emit)
 	add_child(_player)
 	_apply_flip()
+	_show_trial_mark()
 	if Engine.is_editor_hint():
 		if preview_in_editor:
 			play()
@@ -557,6 +621,21 @@ func _apply_customizations() -> void:
 		_player._layer_opacity = _layer_opacity.duplicate()
 		_apply_flip()
 		_player._apply_shader()
+
+
+func _apply_palette() -> void:
+	if _player != null:
+		var look := GamePalette.look(match_game_colours)
+		_player.set_palette(look[0], look[1])
+
+
+## A palette set while the effect plays (the dock's screenshot or its strength slider) shows at once.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_ENTER_TREE:
+		ProjectSettings.settings_changed.connect(_apply_palette)
+		_apply_palette()
+	elif what == NOTIFICATION_EXIT_TREE:
+		ProjectSettings.settings_changed.disconnect(_apply_palette)
 
 
 func _apply_flip() -> void:

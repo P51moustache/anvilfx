@@ -9,6 +9,8 @@ signal loop_changed(on: bool)
 
 const Look = preload("look.gd")
 const Speed = preload("speed.gd")
+const EventMarks = preload("event_marks.gd")
+const SCRUB_TIP = "Scrub through the effect, frame by frame"
 const WIDEST_SPEED = "0.25×"  # the widest label the Speed slider shows; its box never grows past this
 const SCRUB_MIN_WIDTH = 80
 const SPEED_MIN_WIDTH = 70
@@ -23,6 +25,7 @@ var _frame := Label.new()
 var _loop := CheckBox.new()
 var _speed := HSlider.new()
 var _speed_value := Button.new()
+var _marks := EventMarks.new(_scrub)
 
 
 func attach(stage) -> void:
@@ -54,8 +57,11 @@ func _process(_delta: float) -> void:
 	var effect = _stage.effect if _stage else null
 	if effect == null or not is_visible_in_tree():
 		_frame.text = "-- / --"
+		_marks.show_events([], 1)
 		return
 	var count: int = effect.frame_count()
+	var named := _marks.show_events(effect.event_frames(), count)
+	_scrub.tooltip_text = SCRUB_TIP if named == "" else SCRUB_TIP + "\n" + named
 	_frame.text = "%02d / %02d" % [effect.current_frame() + 1, count]
 	_scrub.max_value = maxi(count - 1, 1)
 	_scrub.set_value_no_signal(effect.current_frame())
@@ -76,7 +82,8 @@ func _build_player() -> Control:
 	_scrub.custom_minimum_size.x = Look.px(self, SCRUB_MIN_WIDTH)
 	_scrub.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_scrub.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_scrub.tooltip_text = "Scrub through the effect, frame by frame"
+	_scrub.tooltip_text = SCRUB_TIP
+	_scrub.add_child(_marks)
 	_scrub.focus_mode = Control.FOCUS_NONE
 	_scrub.value_changed.connect(func(frame: float) -> void:
 		var effect = _stage.effect if _stage else null

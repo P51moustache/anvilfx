@@ -16,3 +16,10 @@ mono_crash.*.json
 
 # macOS
 .DS_Store
+capture/
+override.cfg
+marketing/
+
+# Agent worktrees and local settings
+.claude/worktrees/
+.claude/settings.local.json

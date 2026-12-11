@@ -7,6 +7,11 @@ render_mode blend_mul;
 uniform float opacity = 1.0;
 uniform float cut_u = -1.0;
 uniform float feather_u = 0.0001;
+// A hard cut that keeps only atlas UV.x in [physical_min_u, physical_max_u): the part of a moving cell past a
+// wall or edge the effect was made against (a track's "clipX" keys, set_clip_x()).
+uniform bool physical_clip_enabled = false;
+uniform float physical_min_u = 0.0;
+uniform float physical_max_u = 1.0;
 
 varying vec4 tint;
 
@@ -15,6 +20,9 @@ void vertex() {
 }
 
 void fragment() {
+	if (physical_clip_enabled && (UV.x < physical_min_u || UV.x >= physical_max_u)) {
+		discard;
+	}
 	vec4 c = texture(TEXTURE, UV);
 	float k = clamp((UV.x - cut_u) / feather_u, 0.0, 1.0) * opacity * tint.a;
 	COLOR = vec4(mix(vec3(1.0), c.rgb, k), c.a);

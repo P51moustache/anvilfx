@@ -1,9 +1,10 @@
 @tool
 extends Control
-## Lies over the 2D editor's view and takes AnvilFX cards dropped on it. It lets every click through, and catches
-## the mouse only while an AnvilFX card is being dragged, so the 2D editor works as before.
+## Lies over the 2D or a 3D editor view and takes AnvilFX cards dropped on it. It lets every click through, and
+## catches the mouse only while an AnvilFX card is being dragged, so the editor works as before.
 
-signal dropped(scene_path: String, canvas_point: Vector2)
+## `point`: a Vector2 on the scene's canvas (2D view) or a Vector3 in the world (3D view).
+signal dropped(scene_path: String, point: Variant)
 
 const EffectDrag = preload("effect_drag.gd")
 
@@ -36,5 +37,11 @@ func _can_drop_data(_at: Vector2, data: Variant) -> bool:
 
 func _drop_data(at: Vector2, data: Variant) -> void:
 	var in_view := _shown.get_global_transform().affine_inverse() * (get_global_transform() * at)
-	var point := EffectDrag.to_canvas(in_view, _shown.size, Vector2(_view.size), _view.global_canvas_transform)
+	var camera := _view.get_camera_3d()
+	var point: Variant
+	if camera != null:   # a 3D view: where the ray under the pointer meets the ground
+		var pixel := in_view * Vector2(_view.size) / _shown.size if _shown.size.x > 0 and _shown.size.y > 0 else in_view
+		point = EffectDrag.to_ground(camera.project_ray_origin(pixel), camera.project_ray_normal(pixel))
+	else:
+		point = EffectDrag.to_canvas(in_view, _shown.size, Vector2(_view.size), _view.global_canvas_transform)
 	dropped.emit(EffectDrag.scene_of(data), point)

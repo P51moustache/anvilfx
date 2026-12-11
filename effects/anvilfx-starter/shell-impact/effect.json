@@ -12,6 +12,12 @@
    "frames": 18,
    "fps": 60.0,
    "loop": false,
+   "events": [
+    {
+     "name": "impact",
+     "frame": 3
+    }
+   ],
    "durationMs": 300.0,
    "grid": {
     "columns": 6,

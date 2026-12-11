@@ -1,0 +1,89 @@
+{
+ "category": "Melee",
+ "durationMs": 450.0,
+ "id": "x-cross-double-slash",
+ "integration": [
+  "Drawn in the air facing right. The two cuts and burst meet at (0.506, 0.53) of the cell: place that contact anchor on the target. Flip for left; do not squash. The Wild Flame treatment uses its crossing flame mass as the contact focus, without the former offset star glint.",
+  "First cut draws over 65 ms; second cut begins at 85 ms and crosses near 125 ms. Each has its own follow-through and oldest-first breakup. Use the source metadata frame count and fps.",
+  "Blend: holdout-multiply first, then light-additive; or the *-rgba sheets with normal blending. About 360 px on screen per 512 px cell.",
+  "Pairs well with a Critical Hit on the target at the burst."
+ ],
+ "loops": false,
+ "onScreenPx": 360.0,
+ "sample": {
+  "durationMs": 450.0,
+  "fps": 60.0,
+  "height": 256.0,
+  "tracks": [
+   {
+    "crop": [],
+    "flipY": false,
+    "fromMs": 0.0,
+    "h": 256.0,
+    "loop": false,
+    "loopOffsetMs": 0.0,
+    "opacity": [],
+    "path": [],
+    "sheet": "x-cross",
+    "toMs": 450.0,
+    "w": 256.0,
+    "x": 128.0,
+    "y": 128.0
+   }
+  ],
+  "width": 256.0
+ },
+ "sheets": [
+  {
+   "blend": "layered",
+   "drawScale": 0.7031,
+   "durationMs": 450.0,
+   "fps": 60.0,
+   "frames": 27.0,
+   "grid": {
+    "cellHeight": 128,
+    "cellWidth": 128,
+    "columns": 6.0,
+    "order": "row-major: frame 0 top-left, left to right, then top to bottom",
+    "rows": 5.0
+   },
+   "layers": [
+    {
+     "blend": "multiply",
+     "file": "x-cross/holdout-multiply.webp",
+     "name": "holdout"
+    },
+    {
+     "blend": "additive",
+     "file": "x-cross/light-additive.webp",
+     "name": "light"
+    }
+   ],
+   "loop": false,
+   "name": "x-cross",
+   "onScreenPx": 360.0,
+   "pivot": {
+    "px": [
+     64.0,
+     64.0
+    ],
+    "source": "cell centre (no pivot stated)",
+    "x": 0.5,
+    "y": 0.5
+   },
+   "strip": 1.0,
+   "view": {
+    "alreadyApplied": true,
+    "rotationDeg": 0.0,
+    "squash": 1.0
+   }
+  }
+ ],
+ "summary": "Two asymmetric pressure-loaded gouache cuts form a central X. The first accelerates down and right over 65 ms; the backhand begins at 85 ms. A small painted contact burst lands where the second cut crosses the first. Exposed dark shoulders, a broad hot body and sparse pale pigment loads retain natural source-mask edges. Each cut disintegrates independently from its starting tail toward its finishing head. No geometric lengthwise split. In the air facing camera; no ground squash.",
+ "title": "X-Cross Double Slash",
+ "trial": {
+  "pack": "sword-combat",
+  "price": "$2.99",
+  "store": "https://thepixelgoblin.itch.io/sword-combat-vfx"
+ }
+}

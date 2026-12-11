@@ -1,0 +1,88 @@
+{
+ "category": "Bursts",
+ "durationMs": 383.3,
+ "id": "projectile-impact",
+ "integration": [
+  "Play once where the projectile stops, the cell point (0.64, 0.5) on the contact, rotated so the incoming direction points right (the sprays fly back to the left, toward the thrower). Screen plane, upright.",
+  "About 180 px on screen per 512 px cell. Blend: holdout-multiply first, then light-additive; or the *-rgba sheets with normal blending. 383 ms.",
+  "Pairs well with the thrown dagger trail's out sheet (the trail unwinds into the knife) and the sword beam (play it at each hit; play beam-out where the beam stops)."
+ ],
+ "loops": false,
+ "onScreenPx": 180.0,
+ "sample": {
+  "durationMs": 383.333333333333,
+  "fps": 60.0,
+  "height": 256.0,
+  "tracks": [
+   {
+    "crop": [],
+    "flipY": false,
+    "fromMs": 0.0,
+    "h": 256.0,
+    "loop": false,
+    "loopOffsetMs": 0.0,
+    "opacity": [],
+    "path": [],
+    "sheet": "impact",
+    "toMs": 383.333333333333,
+    "w": 256.0,
+    "x": 128.0,
+    "y": 128.0
+   }
+  ],
+  "width": 256.0
+ },
+ "sheets": [
+  {
+   "blend": "layered",
+   "drawScale": 0.3516,
+   "durationMs": 383.3,
+   "fps": 60.0,
+   "frames": 23.0,
+   "grid": {
+    "cellHeight": 128,
+    "cellWidth": 128,
+    "columns": 6.0,
+    "order": "row-major: frame 0 top-left, left to right, then top to bottom",
+    "rows": 4.0
+   },
+   "layers": [
+    {
+     "blend": "multiply",
+     "file": "impact/holdout-multiply.webp",
+     "name": "holdout"
+    },
+    {
+     "blend": "additive",
+     "file": "impact/light-additive.webp",
+     "name": "light"
+    }
+   ],
+   "loop": false,
+   "name": "impact",
+   "onScreenPx": 180.0,
+   "pivot": {
+    "px": [
+     64.0,
+     64.0
+    ],
+    "source": "cell centre (no pivot stated)",
+    "x": 0.5,
+    "y": 0.5
+   },
+   "strip": 1.0,
+   "view": {
+    "alreadyApplied": true,
+    "rotationDeg": 0.0,
+    "squash": 1.0
+   }
+  }
+ ],
+ "summary": "Physics: a small, fast, hot projectile (a spinning knife or the beam's crescent of heat) stops dead against something solid. Cause: a point strike at speed, light but hot. Surface: stone or a body: it does not give, so the energy comes back out of the contact toward where the projectile came from and out to the sides, like water off a wall (nothing passes through). Energy: a cone thrown back along the incoming direction. Mark: a white-hot star held on the contact for a frame (the strike), ink-backed painted sprays and sparks thrown back in a cone, a short shock arc bulging back toward the thrower that tears into slivers. Pieces: sparks are thrown together at the strike and arc down under gravity, cooling in about 200 ms; sprays fly and cool from gold to red at their tips. Timing: one frame of strike, 67 ms of spray, then the burst leaves over 300 ms: outside in, each spray and sliver tears into flecks that are thrown on outward and wink out; the star shrinks to an ember. Compact: about half the size of the hit spark's reach. Drawn with the projectile arriving from the left (flying right); everything sprays back to the left.",
+ "title": "Projectile Impact",
+ "trial": {
+  "pack": "sword-combat",
+  "price": "$2.99",
+  "store": "https://thepixelgoblin.itch.io/sword-combat-vfx"
+ }
+}

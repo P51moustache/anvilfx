@@ -1,6 +1,7 @@
 extends SceneTree
-## Heavy-fire benchmark: spawns RATE effects a second for SECONDS, fresh then pooled, and prints the CPU cost of
-## the spawns and the slowest frame. godot --headless -s tests/bench_pool.gd
+## Heavy-fire benchmark: spawns RATE effects a second for SECONDS, fresh, pooled, then on one batch (AnvilFX.batch),
+## and prints the CPU cost of the spawns and the slowest frame. godot --headless -s tests/bench_pool.gd
+## How many each way stay at 60 fps at once: tests/bench_batch.gd.
 
 const RATE = 300            # effects a second: a minigun plus a swarm's hits
 const SECONDS = 2.0
@@ -21,12 +22,14 @@ func _run() -> void:
 	var fresh := await _measure(false)
 	AnvilFX.warm([EFFECT], WARM)
 	var pooled := await _measure(true)
+	var batched := await _measure(false, AnvilFX.batch(EFFECT))
 	print("fresh : %d spawns, %.1f us each, worst frame %.2f ms, %d nodes built" % fresh)
 	print("pooled: %d spawns, %.1f us each, worst frame %.2f ms, %d nodes built (after warm)" % pooled)
+	print("batch : %d spawns, %.1f us each, worst frame %.2f ms, %d nodes built" % batched)
 	quit()
 
 
-func _measure(pooled: bool) -> Array:
+func _measure(pooled: bool, batch: AnvilFXBatch = null) -> Array:
 	var per_frame := RATE / FPS
 	var spawn_usec := 0
 	var worst_usec := 0
@@ -37,7 +40,10 @@ func _measure(pooled: bool) -> Array:
 	for frame in int(SECONDS * FPS):
 		var t0 := Time.get_ticks_usec()
 		for i in per_frame:
-			AnvilFX.spawn(EFFECT, Vector2(randf() * 800, randf() * 600), {"pool": pooled})
+			if batch:
+				batch.spawn(Vector2(randf() * 800, randf() * 600))
+			else:
+				AnvilFX.spawn(EFFECT, Vector2(randf() * 800, randf() * 600), {"pool": pooled})
 		spawn_usec += Time.get_ticks_usec() - t0
 		count += per_frame
 		await process_frame
@@ -47,5 +53,5 @@ func _measure(pooled: bool) -> Array:
 		last = now
 	for i in 240:   # let them all end before the next run
 		await process_frame
-	var built: int = pool.built_count() - built_before if pooled else count
+	var built: int = pool.built_count() - built_before if pooled else (0 if batch else count)
 	return [count, float(spawn_usec) / count, worst_usec / 1000.0, built]

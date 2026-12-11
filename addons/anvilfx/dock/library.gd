@@ -14,8 +14,13 @@ const SKIP = [".godot", ".import", "addons"]   # never hold packs; skipping them
 
 ## Every effect under `root`, in pack order. An effect a bundle and a pack both hold is listed once per pack.
 static func scan(root: String = "res://") -> Array:
+	return from_indexes(index_files(root))
+
+
+## Every effect in these packs (index.json paths), in order: the effect list without walking the folders.
+static func from_indexes(index_paths: PackedStringArray) -> Array:
 	var entries: Array = []
-	for index_path in _index_files(root):
+	for index_path in index_paths:
 		entries.append_array(_pack_entries(index_path))
 	return entries
 
@@ -25,16 +30,18 @@ static func packs(entries: Array) -> Array:
 	return _tally(entries, "pack")
 
 
-## [title, count] per category, in the order categories were met.
+## [title, count] per category, in the order categories were met; an id listed twice counts once.
 static func categories(entries: Array) -> Array:
-	return _tally(entries, "category")
+	return _tally(filter(entries, "all", "", "", []), "category")
 
 
 ## The entries that match: `kind` is "all", "favourites", "pack" or "category" (with `value`), then the search
-## words, all of which must appear in the title, category or pack.
+## words, all of which must appear in the title, category or pack. An id already returned is skipped (the same pack
+## found twice, as a copy in the project and a trial), so the first found wins.
 static func filter(entries: Array, kind: String, value: String, query: String, favourites: Array) -> Array:
 	var words := query.to_lower().split(" ", false)
 	var out: Array = []
+	var seen := {}
 	for entry in entries:
 		if not _in_group(entry, kind, value, favourites):
 			continue
@@ -44,8 +51,9 @@ static func filter(entries: Array, kind: String, value: String, query: String, f
 			if not word in text:
 				hit = false
 				break
-		if hit:
+		if hit and not seen.has(entry["id"]):
 			out.append(entry)
+			seen[entry["id"]] = true
 	return out
 
 
@@ -85,7 +93,8 @@ static func _tally(entries: Array, key: String) -> Array:
 	return out
 
 
-static func _index_files(dir_path: String) -> PackedStringArray:
+## Every pack's index.json under `dir_path`: a walk of the whole folder tree, slow in a big project.
+static func index_files(dir_path: String = "res://") -> PackedStringArray:
 	var found := PackedStringArray()
 	var dir := DirAccess.open(dir_path)
 	if dir == null:
@@ -94,7 +103,7 @@ static func _index_files(dir_path: String) -> PackedStringArray:
 		found.append(dir_path.path_join(INDEX))
 	for sub in dir.get_directories():
 		if not sub.begins_with(".") and not sub in SKIP:
-			found.append_array(_index_files(dir_path.path_join(sub)))
+			found.append_array(index_files(dir_path.path_join(sub)))
 	return found
 
 

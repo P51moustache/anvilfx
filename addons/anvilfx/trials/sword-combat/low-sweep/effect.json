@@ -1,0 +1,89 @@
+{
+ "category": "Melee",
+ "durationMs": 450.0,
+ "id": "low-sweep",
+ "integration": [
+  "Drawn on the ground (already squashed to 0.57) around the hero's feet at the cell centre, facing right: rotate it on the ground plane to the attack direction (or flip for left) and don't squash it again.",
+  "Timing: start it on the sweep's active frame; whole on frame 1 (two frames); 450 ms (27 frames at 60 fps).",
+  "Blend: holdout-multiply first, then light-additive; or the *-rgba sheets with normal blending. About 400 px on screen per 512 px cell.",
+  "Pairs well with a knockdown or trip on enemies at the hero's feet."
+ ],
+ "loops": false,
+ "onScreenPx": 400.0,
+ "sample": {
+  "durationMs": 450.0,
+  "fps": 60.0,
+  "height": 256.0,
+  "tracks": [
+   {
+    "crop": [],
+    "flipY": false,
+    "fromMs": 0.0,
+    "h": 256.0,
+    "loop": false,
+    "loopOffsetMs": 0.0,
+    "opacity": [],
+    "path": [],
+    "sheet": "low-sweep",
+    "toMs": 450.0,
+    "w": 256.0,
+    "x": 128.0,
+    "y": 128.0
+   }
+  ],
+  "width": 256.0
+ },
+ "sheets": [
+  {
+   "blend": "layered",
+   "drawScale": 0.7812,
+   "durationMs": 450.0,
+   "fps": 60.0,
+   "frames": 27.0,
+   "grid": {
+    "cellHeight": 128,
+    "cellWidth": 128,
+    "columns": 6.0,
+    "order": "row-major: frame 0 top-left, left to right, then top to bottom",
+    "rows": 5.0
+   },
+   "layers": [
+    {
+     "blend": "multiply",
+     "file": "low-sweep/holdout-multiply.webp",
+     "name": "holdout"
+    },
+    {
+     "blend": "additive",
+     "file": "low-sweep/light-additive.webp",
+     "name": "light"
+    }
+   ],
+   "loop": false,
+   "name": "low-sweep",
+   "onScreenPx": 400.0,
+   "pivot": {
+    "px": [
+     64.0,
+     64.0
+    ],
+    "source": "cell centre (no pivot stated)",
+    "x": 0.5,
+    "y": 0.5
+   },
+   "strip": 1.0,
+   "view": {
+    "alreadyApplied": true,
+    "rotationDeg": 0.0,
+    "squash": 1.0
+   }
+  }
+ ],
+ "summary": "Physics first. Cause: a low, wide sweep at foot height, the blade held flat and swung around the hero from behind on the far side, across the front, to behind on the near side (270 degrees), its edge skimming the floor. Surface: the ground: the edge scrapes it the whole way. Energy: outward and on along the motion: the scrape throws dirt and sparks off the blade's outer edge, low, fanning away from the hero; the trail itself is thin (the blade is flat and low). Mark: a long, thin, wide ring-arc lying on the ground (3/4 squash 0.57), black ink on the inner side, a small white-gold head; outside it a spray of dirt gouts and sparks kicked out from where the head passed. Pieces: gouts of dirt thrown out low, slowing, drooping and landing as ink flecks that soak in; sparks streaking outward and on, dying fast. Timing: drawn over two frames (a long arc), the head holds about 100 ms, the spray flies 250 ms; from 140 ms the arc burns away tail to head over 280 ms: 450 ms. Arrival: draws on around the feet in two frames. Exit: burns away from the tail to the head into embers and ash; the landed dirt soaks in; never a fade. On the ground around the hero's feet (the cell centre), facing right.",
+ "title": "Low Sweep",
+ "trial": {
+  "pack": "sword-combat",
+  "price": "$2.99",
+  "store": "https://thepixelgoblin.itch.io/sword-combat-vfx"
+ }
+}

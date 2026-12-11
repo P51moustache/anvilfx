@@ -7,6 +7,8 @@ signal changed            # the speed, sheet or split changed: what the Add butt
 signal pieces_toggled(open: bool)
 
 const Library = preload("library.gd")
+const Trials = preload("trials.gd")
+const TRIAL_FACT = "  ·  trial copy, low resolution"
 const Look = preload("look.gd")
 const Effect = preload("../effect.gd")
 const Stage = preload("stage.gd")
@@ -59,9 +61,33 @@ func speed() -> float:
 	return _transport.speed
 
 
+## The events the previewed effect (or sheet) fires, for the copied code.
+func event_names() -> PackedStringArray:
+	return _stage.effect.event_names() if _stage.effect else PackedStringArray()
+
+
 ## The chosen sheet ("" the whole effect).
 func sheet() -> String:
 	return _sheet
+
+
+## Play the shown effect again from its first frame.
+func replay() -> void:
+	if _stage.effect:
+		_stage.effect.play()
+
+
+## Preview in 3D, as an AnvilFXEffect3D billboard on a 3D floor (the selected node is 3D), or on the 2D floor.
+func set_three_d(on: bool) -> void:
+	if _stage.three_d == on:
+		return
+	_stage.three_d = on
+	_restage()
+
+
+## The stage in the game's palette, or as made (the before and after view).
+func set_recoloured(on: bool) -> void:
+	_stage.recoloured = on
 
 
 func close_pieces() -> void:
@@ -74,7 +100,7 @@ func show_entry(entry: Dictionary) -> void:
 	_sheet = ""
 	var chosen := not entry.is_empty()
 	_title.text = entry["title"] if chosen else "Pick an effect"
-	_facts.text = Library.size_line(entry) if chosen else ""
+	_facts.text = (Library.size_line(entry) + (TRIAL_FACT if Trials.is_trial(entry) else "")) if chosen else ""
 	_pieces_button.disabled = not chosen
 	_pieces.show_entry(entry)
 	for child in _sheets.get_children():

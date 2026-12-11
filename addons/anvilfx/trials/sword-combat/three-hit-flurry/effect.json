@@ -1,0 +1,89 @@
+{
+ "category": "Melee",
+ "durationMs": 400.0,
+ "id": "three-hit-flurry",
+ "integration": [
+  "Drawn in the air facing right, centred on the spot it hits (the cell centre); put it on the target. Flip for left; do not squash.",
+  "Timing: the cuts strike at 0, 67 and 133 ms (frames 0, 4 and 8); 400 ms (24 frames at 60 fps). Sync hit reactions to those frames.",
+  "Blend: holdout-multiply first, then light-additive; or the *-rgba sheets with normal blending. About 260 px on screen per 512 px cell.",
+  "Pairs well with a Hit Spark on each cut's frame."
+ ],
+ "loops": false,
+ "onScreenPx": 260.0,
+ "sample": {
+  "durationMs": 400.0,
+  "fps": 60.0,
+  "height": 256.0,
+  "tracks": [
+   {
+    "crop": [],
+    "flipY": false,
+    "fromMs": 0.0,
+    "h": 256.0,
+    "loop": false,
+    "loopOffsetMs": 0.0,
+    "opacity": [],
+    "path": [],
+    "sheet": "flurry",
+    "toMs": 400.0,
+    "w": 256.0,
+    "x": 128.0,
+    "y": 128.0
+   }
+  ],
+  "width": 256.0
+ },
+ "sheets": [
+  {
+   "blend": "layered",
+   "drawScale": 0.5078,
+   "durationMs": 400.0,
+   "fps": 60.0,
+   "frames": 24.0,
+   "grid": {
+    "cellHeight": 128,
+    "cellWidth": 128,
+    "columns": 6.0,
+    "order": "row-major: frame 0 top-left, left to right, then top to bottom",
+    "rows": 4.0
+   },
+   "layers": [
+    {
+     "blend": "multiply",
+     "file": "flurry/holdout-multiply.webp",
+     "name": "holdout"
+    },
+    {
+     "blend": "additive",
+     "file": "flurry/light-additive.webp",
+     "name": "light"
+    }
+   ],
+   "loop": false,
+   "name": "flurry",
+   "onScreenPx": 260.0,
+   "pivot": {
+    "px": [
+     64.0,
+     64.0
+    ],
+    "source": "cell centre (no pivot stated)",
+    "x": 0.5,
+    "y": 0.5
+   },
+   "strip": 1.0,
+   "view": {
+    "alreadyApplied": true,
+    "rotationDeg": 0.0,
+    "squash": 1.0
+   }
+  }
+ ],
+ "summary": "Physics first. Cause: three quick wrist cuts, light and fast, 67 ms apart, each a short arc at a different angle (a forehand down to the right, a backhand rising to the left, a flat cut across), all on the same spot in front of the hero; little weight behind them, so little heat. Energy: small, each cut's heat sits in its head and is spent fast. Mark: three small, thin crescents overlapping on one spot, each with a small white-gold head and a thin ink edge inside its curve, the later ones over the earlier. Pieces: a few small sparks flicked off each head along its motion. Timing: each cut strikes in one frame (0, 67, 133 ms), holds its head for about 50 ms, cools fast and leaves over 200 ms, so the first is crumbling while the third strikes: 400 ms. Arrival: each cut strikes in one frame. Exit: each crumbles into flecks thrown on along its own motion, tail first, each winking out; never a fade. Drawn in the air facing the camera, facing right, centred on the spot it hits.",
+ "title": "Three-Hit Flurry",
+ "trial": {
+  "pack": "sword-combat",
+  "price": "$2.99",
+  "store": "https://thepixelgoblin.itch.io/sword-combat-vfx"
+ }
+}

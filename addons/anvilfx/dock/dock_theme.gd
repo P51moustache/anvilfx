@@ -11,6 +11,8 @@ const SMALL_SIZE = 11
 const TITLE_SIZE = 17
 const HEADLINE_SIZE = 25
 const SEPARATION = 8
+const FOCUS_GLOW_SIZE = 9        # how far the focused card's soft light spreads past its edge
+const FOCUS_GLOW_ALPHA = 0.30    # strong enough to find at a glance, faint enough not to read as a second outline
 const CHECK_UNCHECKED = "<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16'><rect x='1.5' y='1.5' width='13' height='13' rx='3' fill='none' stroke='#fff' stroke-opacity='.45'/></svg>"
 const CHECK_CHECKED = "<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16'><rect x='1' y='1' width='14' height='14' rx='3' fill='#f1efea'/><path d='M4.5 8.2 7 10.7l4.6-5.2' fill='none' stroke='#141416' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>"
 const GRABBER = "<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16'><circle cx='8' cy='8' r='5.5' fill='#f1efea'/></svg>"
@@ -27,6 +29,7 @@ static func build(scale: float) -> Theme:
 	_fields(theme, scale)
 	_sliders(theme, scale)
 	_scrolling(theme, scale)
+	_cards(theme, scale)
 	return theme
 
 
@@ -62,6 +65,11 @@ static func _text(theme: Theme, scale: float) -> void:
 		theme.set_font_size("font_size", pair[0], _px(scale, pair[1]))
 		theme.set_color("font_outline_color", pair[0], Color(0, 0, 0, 0.7))
 		theme.set_constant("outline_size", pair[0], _px(scale, Look.STAGE_OUTLINE))
+	theme.set_type_variation(Look.LINK, "LinkButton")
+	theme.set_font_size("font_size", Look.LINK, _px(scale, SMALL_SIZE))
+	theme.set_color("font_color", Look.LINK, Color(Look.TEXT, Look.MUTED.a))
+	for state in ["font_hover_color", "font_pressed_color", "font_focus_color"]:
+		theme.set_color(state, Look.LINK, Look.TEXT)
 
 
 static func _spacing(theme: Theme, scale: float) -> void:
@@ -177,3 +185,20 @@ static func _scrolling(theme: Theme, scale: float) -> void:
 		lit.bg_color = Color(1, 1, 1, 0.42)
 		theme.set_stylebox("grabber_highlight", type, lit)
 		theme.set_stylebox("grabber_pressed", type, lit)
+
+
+## The card the keyboard is on gives off a soft light past its edge (Zach's pick over a drawn ring): it never hides
+## the effect or the chosen card's outline, and reads apart from that outline.
+static func _cards(theme: Theme, scale: float) -> void:
+	theme.set_type_variation(Look.CARD, "PanelContainer")
+	var glow := StyleBoxFlat.new()
+	glow.draw_center = false
+	glow.shadow_color = Color(Look.TEXT, FOCUS_GLOW_ALPHA)
+	glow.shadow_size = maxi(1, _px(scale, FOCUS_GLOW_SIZE))
+	glow.set_corner_radius_all(_px(scale, Look.CARD_RADIUS))
+	theme.set_stylebox("focus", Look.CARD, glow)
+
+
+## How far the focus glow reaches past a card, in design pixels: the grid keeps this much room around its cards.
+static func focus_ring_reach() -> float:
+	return FOCUS_GLOW_SIZE

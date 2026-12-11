@@ -1,0 +1,14 @@
+// A normal (alpha-blended) layer of an AnvilFX effect in 3D: billboard.gdshaderinc places it, as mix.gdshader.
+shader_type spatial;
+render_mode unshaded, blend_mix, depth_draw_never, cull_disabled, shadows_disabled, skip_vertex_transform;
+
+#include "res://addons/anvilfx/3d/billboard.gdshaderinc"
+#define RECOLOUR_LINEAR
+#include "res://addons/anvilfx/recolour.gdshaderinc"
+
+void fragment() {
+	vec2 uv = frame_uv(UV);
+	vec4 c = texture(sheet, uv);
+	ALBEDO = recolour_rgb(c.rgb) * tint.rgb;
+	ALPHA = c.a * layer_strength(uv);
+}

@@ -1,8 +1,8 @@
 @tool
 extends RefCounted
-## The GDScript the dock's Copy code button puts on the clipboard: the AnvilFX.spawn() line for the chosen effect,
-## sheet, speed and any piece/layer customizations, plus the options people reach for next, commented. Pure, so it is
-## tested headless.
+## The GDScript the dock's Copy code button puts on the clipboard: the AnvilFX.spawn() line (spawn3d() for a 3D
+## scene) for the chosen effect, sheet, speed and any piece/layer customizations, plus the options people reach for
+## next, commented. Pure, so it is tested headless.
 
 const Library = preload("library.gd")
 
@@ -14,7 +14,9 @@ static func spawn_name(entry: Dictionary, sheet: String) -> String:
 	return "%s/%s" % [entry["id"], Library._file_id(sheet)]
 
 
-static func spawn_code(entry: Dictionary, sheet: String, speed: float = 1.0, custom: Dictionary = {}) -> String:
+## `events`: the names the effect fires (AnvilFXEffect.event_names()); the first is wired in a commented line.
+static func spawn_code(entry: Dictionary, sheet: String, speed: float = 1.0, custom: Dictionary = {},
+		three_d: bool = false, events: PackedStringArray = PackedStringArray()) -> String:
 	var pairs := PackedStringArray()
 	if not is_equal_approx(speed, 1.0):
 		pairs.append("\"speed\": %s" % _num(speed))
@@ -38,17 +40,27 @@ static func spawn_code(entry: Dictionary, sheet: String, speed: float = 1.0, cus
 		var p_str := _pieces_literal(pieces)
 		if p_str != "":
 			pairs.append("\"pieces\": %s" % p_str)
-	if bool(custom.get("split_pieces", false)) and sheet == "" and entry.get("sheets", []).size() > 1:
+	if bool(custom.get("split_pieces", false)) and sheet == "" and entry.get("sheets", []).size() > 1 and not three_d:
 		pairs.append("\"split_pieces\": true")
 	var options := "" if pairs.is_empty() else ", {%s}" % ", ".join(pairs)
 	var plays := "loops until you free it" if bool(entry.get("loops", false)) and sheet == "" else \
 			"plays once, then frees itself"
-	return "\n".join([
+	var call := "spawn3d" if three_d else "spawn"
+	var more := "\"billboard\": AnvilFXEffect3D.Billboard.UPRIGHT, \"pixel_size\": 0.02" if three_d else \
+			"\"pieces\": {\"<sheet>\": {\"scale\": 1.25}}"
+	var lines := PackedStringArray([
 		"# %s%s: %s." % [entry["title"], " (%s)" % sheet if sheet != "" else "", plays],
-		"AnvilFX.spawn(\"%s\", global_position%s)" % [spawn_name(entry, sheet), options],
+		"AnvilFX.%s(\"%s\", global_position%s)" % [call, spawn_name(entry, sheet), options],
 		"# More options: {\"direction\": velocity, \"facing\": -1, \"attach\": $Muzzle, \"sustain\": 1.5, \"unscaled\": true,",
-		"#     \"holdout\": 0.6, \"pieces\": {\"<sheet>\": {\"scale\": 1.25}}, \"hit_stop\": 0.06, \"shake\": 6.0}",
-		""])
+		"#     \"holdout\": 0.6, %s, \"hit_stop\": 0.06, \"shake\": 6.0}" % more])
+	if not events.is_empty():
+		lines.append("# It fires %s. On the frame: {\"juice_on\": \"%s\", \"hit_stop\": 0.06," \
+				% [", ".join(Array(events).map(func(e): return "\"%s\"" % e)), events[0]])
+		lines.append("#     \"on_event\": func(name): if name == \"%s\": target.take_damage(10)}" % events[0])
+	lines.append("# Sound: {\"sound\": {\"stream\": preload(\"res://hit.ogg\"), \"pitch_jitter\": 0.1, \"on\": \"%s\"}}" \
+			% (events[0] if not events.is_empty() else "start"))
+	lines.append("")
+	return "\n".join(lines)
 
 
 static func _pieces_literal(pieces: Dictionary) -> String:

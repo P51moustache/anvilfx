@@ -1,0 +1,89 @@
+{
+ "category": "Melee",
+ "durationMs": 350.0,
+ "id": "overhead-chop",
+ "integration": [
+  "Drawn in the air facing right: the hero's shoulders are at the left edge of the cell, mid-height; the cut runs from the top (y 0.12) to the bottom (y 0.88) of the cell around x 0.45-0.6. Put the cell's left edge on the hero and flip it for left; do not squash it.",
+  "Timing: start it on the chop's active frame; whole on frame 1 (17 ms); 350 ms (21 frames at 60 fps).",
+  "Blend: holdout-multiply first, then light-additive; or the *-rgba sheets with normal blending. About 320 px on screen per 512 px cell.",
+  "Pairs well with the Axe Bite (an edge landing) or the Ground Stomp at the bottom of the cut."
+ ],
+ "loops": false,
+ "onScreenPx": 320.0,
+ "sample": {
+  "durationMs": 350.0,
+  "fps": 60.0,
+  "height": 256.0,
+  "tracks": [
+   {
+    "crop": [],
+    "flipY": false,
+    "fromMs": 0.0,
+    "h": 256.0,
+    "loop": false,
+    "loopOffsetMs": 0.0,
+    "opacity": [],
+    "path": [],
+    "sheet": "overhead-chop",
+    "toMs": 350.0,
+    "w": 256.0,
+    "x": 128.0,
+    "y": 128.0
+   }
+  ],
+  "width": 256.0
+ },
+ "sheets": [
+  {
+   "blend": "layered",
+   "drawScale": 0.625,
+   "durationMs": 350.0,
+   "fps": 60.0,
+   "frames": 21.0,
+   "grid": {
+    "cellHeight": 128,
+    "cellWidth": 128,
+    "columns": 5.0,
+    "order": "row-major: frame 0 top-left, left to right, then top to bottom",
+    "rows": 5.0
+   },
+   "layers": [
+    {
+     "blend": "multiply",
+     "file": "overhead-chop/holdout-multiply.webp",
+     "name": "holdout"
+    },
+    {
+     "blend": "additive",
+     "file": "overhead-chop/light-additive.webp",
+     "name": "light"
+    }
+   ],
+   "loop": false,
+   "name": "overhead-chop",
+   "onScreenPx": 320.0,
+   "pivot": {
+    "px": [
+     64.0,
+     64.0
+    ],
+    "source": "cell centre (no pivot stated)",
+    "x": 0.5,
+    "y": 0.5
+   },
+   "strip": 1.0,
+   "view": {
+    "alreadyApplied": true,
+    "rotationDeg": 0.0,
+    "squash": 1.0
+   }
+  }
+ ],
+ "summary": "Physics first. Cause: a two-handed overhead chop: the blade starts above the head almost still, then muscle and gravity both pull it down, so it is slowest at the top and fastest at the bottom of the cut; heavy and fast (the whole cut in two frames). It cuts air (it pairs with an impact on whatever it lands on). Energy: all downward; it grows with the blade's speed, so the paint is thinnest and coolest at the top and thickest and hottest at the bottom, where the fat head sits. Mark: a tall, nearly straight crescent standing on the screen, top to bottom, its leading (right) edge on the blade's path and black ink on the inner side toward the hero; a dry-brush tail at the top. Pieces: embers torn off the fast lower half keep the blade's downward speed, streak down and forward and fall under gravity; a few crimson arcs peel off the cooling body. Timing: drawn in two frames (60% on frame 0, whole on frame 1), the head holds white-gold for about 100 ms while the top cools through orange to red, the tail pulls down toward the head; from 100 ms it burns away from the top down over about 230 ms, the bottom (hottest) last: 350 ms. Arrival: strikes in two frames, top to bottom. Exit: burns away top to bottom into embers that rise and flakes of ash that drift down; never a fade. Drawn in the air (a vertical plane facing the camera), facing right: the hero stands at the left edge of the cell.",
+ "title": "Overhead Chop",
+ "trial": {
+  "pack": "sword-combat",
+  "price": "$2.99",
+  "store": "https://thepixelgoblin.itch.io/sword-combat-vfx"
+ }
+}
